@@ -1,1103 +1,406 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FileWheel — Modern Reveal Showcase</title>
-  <meta name="description" content="FileWheel — a native Rust + GTK4 radial drag-and-drop file converter and tool wheel for Linux and Windows." />
-  <link rel="icon" type="image/svg+xml" href="assets/filewheel.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Ribeye&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FileWheel — Drop. Choose. Convert locally.</title>
+  <meta name="description" content="A native Rust and GTK4 radial drag-and-drop file converter and tool wheel for Linux and Windows. 100% local, offline, and open source.">
+  <meta name="theme-color" content="#08090C">
+  <link rel="icon" type="image/svg+xml" href="assets/filewheel.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    // Progressive enhancement: enable reveal initial states only when JS runs
+    // and the user has not requested reduced motion.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-reveal');
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <!-- Auto-slide top progress bar -->
-  <div class="autoslide-bar" aria-hidden="true">
-    <div class="autoslide-fill" id="autoSlideFill"></div>
-  </div>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Ambient animated background -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-grid"></div>
-  </div>
+  <!-- Scroll sentinel for subtle header elevation without scroll listeners -->
+  <div class="top-sentinel" aria-hidden="true"></div>
 
-  <!-- Floating Minimal Top Bar -->
-  <header class="topbar">
-    <div class="topbar-left">
-      <button class="brand-btn" id="brandHomeBtn" type="button" title="Go to first slide">
-        <img src="assets/filewheel.svg" alt="" width="28" height="28" class="brand-icon" />
+  <!-- Minimal sticky navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="FileWheel home">
+        <img src="assets/filewheel.svg" alt="" width="28" height="28" class="brand-mark">
         <span class="brand-name">FileWheel</span>
-        <span class="version-pill">v0.1.0</span>
-      </button>
-    </div>
-
-    <div class="topbar-center">
-      <span class="slide-kicker-pill" id="topbarSlideLabel">01 / 08 · Overview</span>
-    </div>
-
-    <div class="topbar-right">
-      <button class="icon-btn" id="soundToggleBtn" type="button" title="Toggle hover sound" aria-label="Toggle hover sound" aria-pressed="true">
-        <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-        </svg>
-        <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <line x1="23" y1="9" x2="17" y2="15"></line>
-          <line x1="17" y1="9" x2="23" y2="15"></line>
-        </svg>
-      </button>
-      <button class="icon-btn" id="overviewToggleBtn" type="button" title="Slide Overview (O)" aria-label="Toggle slide overview">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-        </svg>
-      </button>
-      <button class="icon-btn" id="themeToggle" type="button" title="Toggle Dark/Light Theme (T)" aria-label="Toggle theme">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-      </button>
-      <button class="icon-btn" id="fullscreenBtn" type="button" title="Fullscreen (F)" aria-label="Toggle fullscreen">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
-        </svg>
-      </button>
-      <a href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-        GitHub ↗
+        <span class="brand-version">v0.1.0</span>
       </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#download">Download</a>
+        <a href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer">
+          Download
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#download">Download</a>
+        <a href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-primary" href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer">
+          Download v0.1.0
+        </a>
+      </div>
+    </nav>
   </header>
 
-  <!-- Main Reveal Viewport -->
-  <main class="reveal-deck" id="revealDeck" aria-live="polite">
+  <main id="main">
+    <!-- ================================================================
+         1. HERO
+         ================================================================ -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="eyebrow hero-fade" style="--hero-delay: 120ms">
+            <span class="accent-dot" aria-hidden="true"></span>
+            Native Rust &amp; GTK4 · Linux &amp; Windows
+          </p>
 
-    <!-- SLIDE 1: Hero Reveal -->
-    <section class="slide active" data-title="Overview" data-index="0">
-      <div class="slide-inner slide-hero">
-        <div class="hero-emblem reveal-item" style="--d: 0ms" aria-hidden="true">
-          <span class="ring ring-1"></span>
-          <span class="ring ring-2"></span>
-          <span class="ring ring-3"></span>
-          <div class="emblem-core">
-            <img src="assets/filewheel.svg" alt="FileWheel icon" width="76" height="76" />
+          <h1 class="hero-title" id="hero-title" data-reveal-words>
+            Drop. Choose. Convert <span class="text-accent">locally.</span>
+          </h1>
+
+          <p class="hero-lead hero-fade" style="--hero-delay: 520ms">
+            A quiet radial-menu file converter and utility wheel that lives at the edge of your desktop. Drag files onto the target, glide onto a wedge, and release — outputs save right beside your originals.
+          </p>
+
+          <div class="hero-actions hero-fade" style="--hero-delay: 640ms">
+            <a class="btn btn-primary" href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer">
+              Download v0.1.0
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 2.5v8.25m0 0 3.25-3.25M8 10.75 4.75 7.5M2.75 13.25h10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="#features">
+              See how it works
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3.25v9.5m0 0 3.5-3.5M8 12.75l-3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
           </div>
+
+          <ul class="hero-meta hero-fade" style="--hero-delay: 760ms" aria-label="Key highlights">
+            <li>100% offline</li>
+            <li>10 file families</li>
+            <li>Zero telemetry</li>
+            <li>MIT license</li>
+          </ul>
         </div>
 
-        <div class="hero-badge reveal-item" style="--d: 70ms">
-          <span class="pulse-dot"></span>
-          <span>Open Source · Native Rust &amp; GTK4 · Linux &amp; Windows</span>
-        </div>
-
-        <h1 class="hero-title reveal-item" style="--d: 140ms">
-          Drop. Spin.<br />
-          <span class="gradient-text">Convert locally.</span>
-        </h1>
-
-        <p class="hero-subtitle reveal-item" style="--d: 210ms">
-          A native radial-menu file converter and utility wheel for Linux and Windows.
-          Drag files onto the floating edge target, glide onto a rounded wedge, and release — outputs save right beside your originals.
-        </p>
-
-        <div class="hero-pill-row reveal-item" style="--d: 280ms">
-          <span>✓ 100% Local &amp; Offline</span>
-          <span>✓ 10 File Families</span>
-          <span>✓ Convert · Tools · Actions</span>
-          <span>✓ MIT Licensed</span>
-        </div>
-
-        <div class="hero-cta reveal-item" style="--d: 350ms">
-          <a href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-            Download v0.1.0
-          </a>
-          <button class="btn btn-secondary btn-lg" type="button" data-go-slide="1">
-            Try Live Wheel →
-          </button>
-          <button class="btn btn-ghost btn-lg" type="button" data-go-slide="7">
-            Install Guide
-          </button>
-        </div>
+        <figure class="hero-media">
+          <div class="media-frame reveal-wipe" data-wipe>
+            <img
+              src="assets/filewheel.png"
+              alt="FileWheel dark mode interface showing the eight-wedge radial image converter, queued file list, and completed local conversion"
+              width="796"
+              height="896"
+              loading="eager"
+              decoding="async"
+            >
+            <span class="wipe-curtain" aria-hidden="true"></span>
+          </div>
+          <figcaption class="media-caption">
+            <span>Native GTK4 radial wheel · Dark mode</span>
+            <span class="mono">Shift Convert · Ctrl Tools · Alt Actions</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- SLIDE 2: Interactive FileWheel Simulator -->
-    <section class="slide" data-title="Live Wheel" data-index="1">
-      <div class="slide-inner slide-wide">
-        <div class="slide-header compact reveal-item" style="--d: 0ms">
-          <div>
-            <span class="kicker">Interactive Preview</span>
-            <h2>Spin the FileWheel right in your browser</h2>
-          </div>
-          <div class="demo-mode-bar" role="tablist" aria-label="Wheel operation mode">
-            <button class="chip-btn active" data-wheel-mode="convert" type="button">
-              Convert <kbd>Shift</kbd>
-            </button>
-            <button class="chip-btn" data-wheel-mode="tools" type="button">
-              Tools <kbd>Ctrl</kbd>
-            </button>
-            <button class="chip-btn" data-wheel-mode="actions" type="button">
-              Actions <kbd>Alt</kbd>
-            </button>
-          </div>
+    <!-- ================================================================
+         2. FEATURES
+         ================================================================ -->
+    <section class="section reveal-section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">01 · Features</p>
+          <h2 class="section-title" id="features-title">
+            One gesture from file manager to finished file.
+          </h2>
+          <p class="section-lead">
+            No browser uploads, no bloated toolbars, no hunting through submenus. FileWheel stays tucked to your screen edge until you drag something toward it.
+          </p>
+        </header>
+
+        <div class="features-grid" data-stagger-grid>
+          <article class="feature-card stagger-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12 3v6m0 6v6M3 12h6m6 0h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Radial gesture workflow</h3>
+            <p>
+              Drag one or many files from Dolphin, Nautilus, or Windows File Explorer onto the floating edge target. Valid wedges bloom around your cursor immediately.
+            </p>
+            <span class="card-meta mono">Drag · Glide · Release</span>
+          </article>
+
+          <article class="feature-card stagger-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M4 7h16M4 12h10M4 17h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="18" cy="12" r="2.25" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3>Convert, Tools &amp; Actions</h3>
+            <p>
+              Tap <kbd>Shift</kbd>, <kbd>Ctrl</kbd>, or <kbd>Alt</kbd> mid-drag to switch rings — convert formats, strip metadata, resize images, compress video, or copy file paths.
+            </p>
+            <span class="card-meta mono">3 rings · Keyboard friendly</span>
+          </article>
+
+          <article class="feature-card stagger-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="3.5" y="4.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="13.5" y="4.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="3.5" y="14.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="13.5" y="14.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3>Ten file families</h3>
+            <p>
+              Images, audio, video, GIFs, PDFs, documents, slides, spreadsheets, subtitles, and archives — driven by modular local engines like ImageMagick, FFmpeg, and LibreOffice.
+            </p>
+            <span class="card-meta mono">Optional local engines</span>
+          </article>
+
+          <article class="feature-card stagger-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3.5 5 6.5v5.25c0 4.5 2.95 7.95 7 8.75 4.05-.8 7-4.25 7-8.75V6.5l-7-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="m9.25 12.25 1.85 1.85 3.65-3.85" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Private &amp; collision-safe</h3>
+            <p>
+              Every conversion runs offline inside private staging folders and writes beside your original with safe <code>_2</code> suffixes — never overwriting your source files.
+            </p>
+            <span class="card-meta mono">Zero cloud · Zero telemetry</span>
+          </article>
+
+          <article class="feature-card stagger-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4.5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M8.5 20h7M12 16.5V20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Native Linux &amp; Windows</h3>
+            <p>
+              One Rust + GTK4 codebase tailored for both desktops: Wayland <code>gtk4-layer-shell</code> on Linux and always-on-top Win32 tool-window styling on Windows.
+            </p>
+            <span class="card-meta mono">No admin rights required</span>
+          </article>
+
+          <article class="feature-card stagger-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 4.5a7.5 7.5 0 1 0 7.5 7.5c0-1.15-.9-1.95-2-1.95h-1.85a1.65 1.65 0 0 1-1.65-1.65V6.5c0-1.1-.85-2-2-2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="8.5" cy="11.5" r="1" fill="currentColor"/>
+                <circle cx="11.5" cy="8.5" r="1" fill="currentColor"/>
+                <circle cx="10.5" cy="15" r="1" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>Quiet tactile feedback</h3>
+            <p>
+              Rounded wedges, subtle accent glow, optional desktop-aware hover audio cues, and automatic light/dark theme following designed to feel calm on every spin.
+            </p>
+            <span class="card-meta mono">Dark · Light · Follow system</span>
+          </article>
         </div>
 
-        <div class="simulator-grid reveal-item" style="--d: 110ms">
-          <!-- Left: File Queue & Sample Picker -->
-          <div class="sim-panel sim-files-panel">
-            <div class="sim-panel-head">
-              <span class="sim-eyebrow">1 · SELECT OR DRAG A FILE</span>
-              <span class="sim-badge" id="simFamilyBadge">Images</span>
+        <!-- Secondary editorial visual showcase -->
+        <div class="showcase-split">
+          <figure class="showcase-item">
+            <div class="media-frame reveal-wipe" data-wipe>
+              <img
+                src="assets/filewheel-rounded-buttons.png"
+                alt="FileWheel Actions ring showing rounded wedges for Copy Path, Reveal, Open, Preview, and Trash with orange highlight"
+                width="796"
+                height="896"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="wipe-curtain" aria-hidden="true"></span>
             </div>
+            <figcaption class="media-caption">
+              <span>Actions wheel · Rounded wedges</span>
+              <span class="mono">Copy Path · Reveal · Open · Preview · Trash</span>
+            </figcaption>
+          </figure>
 
-            <div class="sample-file-list" id="sampleFileList">
-              <button class="sample-file active" data-file-id="image" draggable="true" type="button">
-                <span class="sf-icon">🖼️</span>
-                <span class="sf-meta">
-                  <strong>sunset-photo.png</strong>
-                  <small>Image · 4.2 MB · PNG</small>
-                </span>
-                <span class="sf-drag-hint">Drag / Click</span>
-              </button>
-              <button class="sample-file" data-file-id="video" draggable="true" type="button">
-                <span class="sf-icon">🎬</span>
-                <span class="sf-meta">
-                  <strong>demo-capture.mov</strong>
-                  <small>Video · 28.4 MB · MOV</small>
-                </span>
-                <span class="sf-drag-hint">Drag / Click</span>
-              </button>
-              <button class="sample-file" data-file-id="audio" draggable="true" type="button">
-                <span class="sf-icon">🎵</span>
-                <span class="sf-meta">
-                  <strong>master-track.flac</strong>
-                  <small>Audio · 34.1 MB · FLAC</small>
-                </span>
-                <span class="sf-drag-hint">Drag / Click</span>
-              </button>
-              <button class="sample-file" data-file-id="pdf" draggable="true" type="button">
-                <span class="sf-icon">📄</span>
-                <span class="sf-meta">
-                  <strong>quarterly-brief.pdf</strong>
-                  <small>PDF · 1.8 MB · 12 pages</small>
-                </span>
-                <span class="sf-drag-hint">Drag / Click</span>
-              </button>
-              <button class="sample-file" data-file-id="doc" draggable="true" type="button">
-                <span class="sf-icon">📝</span>
-                <span class="sf-meta">
-                  <strong>release-notes.docx</strong>
-                  <small>Document · 142 KB · DOCX</small>
-                </span>
-                <span class="sf-drag-hint">Drag / Click</span>
-              </button>
-              <button class="sample-file" data-file-id="archive" draggable="true" type="button">
-                <span class="sf-icon">📦</span>
-                <span class="sf-meta">
-                  <strong>project-assets.rar</strong>
-                  <small>Archive · 12.6 MB · RAR</small>
-                </span>
-                <span class="sf-drag-hint">Drag / Click</span>
-              </button>
+          <figure class="showcase-item">
+            <div class="media-frame media-frame-compact reveal-wipe" data-wipe>
+              <img
+                src="assets/filewheel-appearance.png"
+                alt="FileWheel native GTK4 Appearance panel with theme selector, custom accent color controls, and hover feedback toggles"
+                width="454"
+                height="670"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="wipe-curtain" aria-hidden="true"></span>
             </div>
-
-            <div class="sim-output-box" id="simOutputBox">
-              <div class="sim-output-head">
-                <span class="sim-status-dot" id="simStatusDot"></span>
-                <span id="simStatusTitle">Ready · Hover or click any wedge</span>
-              </div>
-              <div class="sim-progress-track">
-                <div class="sim-progress-fill" id="simProgressFill"></div>
-              </div>
-              <div class="sim-output-path" id="simOutputPath">
-                Outputs save beside originals (collision-safe `_2` suffixes).
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: Interactive Radial SVG Wheel -->
-          <div class="sim-wheel-stage" id="simWheelStage">
-            <div class="sim-wheel-topbar">
-              <span class="sim-hint-text">Hover wedges for accent glow &amp; sound · Click or drop file to run</span>
-              <span class="sim-engine-pill" id="simEnginePill">Engine: ImageMagick 7</span>
-            </div>
-
-            <div class="wheel-canvas-wrap" id="wheelDropZone">
-              <svg id="radialWheelSvg" viewBox="0 0 420 420" class="radial-wheel-svg" role="group" aria-label="Interactive FileWheel radial menu"></svg>
-              <div class="wheel-center-pill" id="wheelCenterPill">
-                <span class="wc-mode" id="wcModeLabel">CONVERT</span>
-                <strong class="wc-title" id="wcTitle">sunset-photo.png</strong>
-                <small class="wc-sub" id="wcSub">8 operations</small>
-              </div>
-            </div>
-
-            <div class="sim-wheel-footer">
-              <div class="floating-target-demo" id="floatingTargetDemo" title="Drop a sample file here">
-                <img src="assets/filewheel.svg" alt="" width="24" height="24" />
-                <span>Floating Edge Drop Target</span>
-              </div>
-              <span class="sim-kbd-note">Keys: <kbd>Shift</kbd> Convert · <kbd>Ctrl</kbd> Tools · <kbd>Alt</kbd> Actions</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 3: How It Works + Real App Screenshot -->
-    <section class="slide" data-title="Workflow" data-index="2">
-      <div class="slide-inner slide-wide">
-        <div class="slide-header compact reveal-item" style="--d: 0ms">
-          <div>
-            <span class="kicker">Effortless Workflow</span>
-            <h2>From file manager to finished output in one gesture</h2>
-          </div>
-        </div>
-
-        <div class="workflow-split">
-          <div class="workflow-steps reveal-item" style="--d: 100ms">
-            <article class="step-card">
-              <span class="step-num">01</span>
-              <div>
-                <h3>Drag to the floating target</h3>
-                <p>Grab one or many files from Dolphin, Nautilus, or Windows File Explorer and drag them onto the floating orange target at the right edge of your screen.</p>
-              </div>
-            </article>
-
-            <article class="step-card">
-              <span class="step-num">02</span>
-              <div>
-                <h3>Glide onto a rounded wedge</h3>
-                <p>The radial wheel blooms immediately with only the valid operations for your file family. Tap <strong>Shift</strong> (Convert), <strong>Ctrl</strong> (Tools), or <strong>Alt</strong> (Actions) mid-drag.</p>
-              </div>
-            </article>
-
-            <article class="step-card">
-              <span class="step-num">03</span>
-              <div>
-                <h3>Release — saved beside the original</h3>
-                <p>Jobs run asynchronously in the background with real progress and cancellation. Existing filenames automatically get a safe numeric suffix (<code>_2</code>, <code>_3</code>).</p>
-              </div>
-            </article>
-
-            <div class="kbd-strip">
-              <span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> Select wedge</span>
-              <span><kbd>Enter</kbd> Apply</span>
-              <span><kbd>Esc</kbd> Hide wheel</span>
-              <span><kbd>--background</kbd> Target-only</span>
-            </div>
-          </div>
-
-          <figure class="screenshot-showcase reveal-item" style="--d: 180ms">
-            <button class="screenshot-frame" type="button" data-lightbox="assets/filewheel.png" data-caption="FileWheel main window showing the image conversion wheel, file list, and completed conversion">
-              <img src="assets/filewheel.png" alt="FileWheel showing the image conversion wheel, file list, and a completed conversion" loading="lazy" />
-              <span class="zoom-badge">Click to zoom ⤢</span>
-            </button>
-            <figcaption>Native GTK4 radial wheel with rounded wedges, icons above labels, and background job progress.</figcaption>
+            <figcaption class="media-caption">
+              <span>Appearance · Instant native controls</span>
+              <span class="mono">Custom accents · Hover audio &amp; glow</span>
+            </figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 4: Formats & Optional Engines -->
-    <section class="slide" data-title="Formats & Engines" data-index="3">
-      <div class="slide-inner slide-wide">
-        <div class="slide-header compact reveal-item" style="--d: 0ms">
-          <div>
-            <span class="kicker">Broad Format Coverage</span>
-            <h2>10 file families powered by modular local engines</h2>
-          </div>
-          <div class="format-filter-bar" role="tablist" aria-label="Filter format families">
-            <button class="chip-btn active" data-fmt-filter="all" type="button">All (10)</button>
-            <button class="chip-btn" data-fmt-filter="media" type="button">Media</button>
-            <button class="chip-btn" data-fmt-filter="docs" type="button">Docs &amp; PDF</button>
-            <button class="chip-btn" data-fmt-filter="system" type="button">Archives &amp; More</button>
-          </div>
+    <!-- ================================================================
+         3. ABOUT
+         ================================================================ -->
+    <section class="section section-bordered reveal-section" id="about" aria-labelledby="about-title">
+      <div class="container about-layout">
+        <div class="about-copy">
+          <p class="eyebrow">02 · About</p>
+          <h2 class="section-title" id="about-title">
+            A little less file friction.
+          </h2>
+          <p class="about-paragraph">
+            Converting a single PNG to WebP, trimming a clip, or stripping metadata from a PDF shouldn't require uploading private files to an ad-heavy website or remembering a dozen command-line flags.
+          </p>
+          <p class="about-paragraph">
+            FileWheel is engineered in Rust and GTK4 around strict desktop trust. Core conversions invoke binaries directly with explicit argument arrays — filenames with spaces, quotes, or shell characters never touch a shell. Cancelling a job terminates the entire process group cleanly, and every optional engine is discovered automatically on your machine.
+          </p>
+
+          <dl class="spec-list" data-stagger-grid>
+            <div class="spec-row stagger-card">
+              <dt>Core stack</dt>
+              <dd>Rust (Edition 2024) + GTK4</dd>
+            </div>
+            <div class="spec-row stagger-card">
+              <dt>Execution safety</dt>
+              <dd>Zero shell invocation · Process-group cancellation</dd>
+            </div>
+            <div class="spec-row stagger-card">
+              <dt>Packaging</dt>
+              <dd>Windows Installer &amp; Portable ZIP · Flatpak · Nix · Source</dd>
+            </div>
+            <div class="spec-row stagger-card">
+              <dt>Author &amp; license</dt>
+              <dd>Created by Danny Rudd · MIT Open Source</dd>
+            </div>
+          </dl>
         </div>
 
-        <div class="formats-grid reveal-item" style="--d: 100ms" id="formatsGrid">
-          <article class="format-card" data-cat="media">
-            <div class="fc-head"><span>🖼️ Images</span><span class="fc-engine">ImageMagick 7</span></div>
-            <p class="fc-formats">JPG, PNG, WebP, HEIC, TIFF, AVIF, BMP, PDF export (SVG input)</p>
-            <p class="fc-tools"><strong>Tools:</strong> Resize 1280, Compress JPEG, Strip metadata, Rotate, Grayscale</p>
-          </article>
-          <article class="format-card" data-cat="media">
-            <div class="fc-head"><span>🎵 Audio</span><span class="fc-engine">FFmpeg</span></div>
-            <p class="fc-formats">MP3, M4A, WAV, FLAC, OGG (Vorbis), Opus, AIFF, WMA</p>
-            <p class="fc-tools"><strong>Tools:</strong> Strip metadata, Normalize, First 30s, Mono, Compress</p>
-          </article>
-          <article class="format-card" data-cat="media">
-            <div class="fc-head"><span>🎬 Video &amp; GIF</span><span class="fc-engine">FFmpeg</span></div>
-            <p class="fc-formats">MP4, MOV, MKV, WebM, AVI, WMV, GIF, MP3 export</p>
-            <p class="fc-tools"><strong>Tools:</strong> Compress, Strip metadata, Mute, First 10s, Save frame</p>
-          </article>
-          <article class="format-card" data-cat="docs">
-            <div class="fc-head"><span>📄 PDF</span><span class="fc-engine">LibreOffice · Poppler · QPDF</span></div>
-            <p class="fc-formats">DOCX, PPTX, XLSX, JPG/PNG (300 DPI), EPUB, TXT, MD</p>
-            <p class="fc-tools"><strong>Tools:</strong> All pages export, ZIP, optional QPDF metadata removal</p>
-          </article>
-          <article class="format-card" data-cat="docs">
-            <div class="fc-head"><span>📝 Documents</span><span class="fc-engine">LibreOffice · Python 3</span></div>
-            <p class="fc-formats">DOCX, Markdown, TXT, EPUB 3, HTML (Pages, RTF/RTFD, clippings input)</p>
-            <p class="fc-tools"><strong>Tools:</strong> Copy text, Copy word count, ZIP</p>
-          </article>
-          <article class="format-card" data-cat="docs">
-            <div class="fc-head"><span>📊 Slides &amp; Sheets</span><span class="fc-engine">LibreOffice · Poppler</span></div>
-            <p class="fc-formats">PPT/PPTX → PDF/JPG/PNG · XLSX, ODS, CSV, TSV, PDF export</p>
-            <p class="fc-tools"><strong>Tools:</strong> 300 DPI slide export, ZIP, SHA-256 hashing</p>
-          </article>
-          <article class="format-card" data-cat="system">
-            <div class="fc-head"><span>💬 Subtitles</span><span class="fc-engine">FFmpeg</span></div>
-            <p class="fc-formats">SRT, VTT, TXT export without timestamps</p>
-            <p class="fc-tools"><strong>Tools:</strong> Clean text extraction, ZIP, SHA-256</p>
-          </article>
-          <article class="format-card" data-cat="system">
-            <div class="fc-head"><span>📦 Archives &amp; Folders</span><span class="fc-engine">libarchive / tar</span></div>
-            <p class="fc-formats">ZIP, TAR, GZIP (.tar.gz), RAR input · Any file/folder</p>
-            <p class="fc-tools"><strong>Tools:</strong> Repack without extracting, SHA-256, Copy path, Reveal, Preview, Trash</p>
-          </article>
-        </div>
-
-        <div class="engines-note reveal-item" style="--d: 200ms">
-          <strong>Every engine is optional:</strong> FileWheel starts cleanly without them, disables only unavailable operations, and shows what's missing under <em>Conversion engines</em>.
-        </div>
+        <aside class="about-visual">
+          <figure>
+            <div class="media-frame reveal-wipe" data-wipe>
+              <img
+                src="assets/filewheel-light.png"
+                alt="FileWheel light theme showing eight radial image export wedges and the side file queue"
+                width="796"
+                height="896"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="wipe-curtain" aria-hidden="true"></span>
+            </div>
+            <figcaption class="media-caption">
+              <span>Offline by design</span>
+              <span class="mono">No uploads · No accounts</span>
+            </figcaption>
+          </figure>
+        </aside>
       </div>
     </section>
 
-    <!-- SLIDE 5: Appearance & Live Theme Studio -->
-    <section class="slide" data-title="Appearance" data-index="4">
-      <div class="slide-inner slide-wide">
-        <div class="slide-header compact reveal-item" style="--d: 0ms">
-          <div>
-            <span class="kicker">Live Theme Studio</span>
-            <h2>8 signature accents, custom hex &amp; tactile feedback</h2>
-          </div>
-          <button class="btn btn-secondary btn-sm" id="restoreAccentBtn" type="button">Restore defaults</button>
+    <!-- ================================================================
+         4. CALL TO ACTION
+         ================================================================ -->
+    <section class="section section-cta reveal-section" id="download" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <p class="eyebrow">03 · Get FileWheel</p>
+        <h2 class="cta-title" id="cta-title">
+          Drop your first <span class="text-accent">file.</span>
+        </h2>
+        <p class="cta-lead">
+          Free, open-source, and installs per-user with zero admin rights on Windows 10/11 or Linux.
+        </p>
+
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer">
+            Download v0.1.0
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2.5v8.25m0 0 3.25-3.25M8 10.75 4.75 7.5M2.75 13.25h10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">
+            View source on GitHub
+          </a>
         </div>
 
-        <div class="appearance-split">
-          <div class="appearance-controls-card reveal-item" style="--d: 100ms">
-            <div class="ac-group">
-              <span class="ac-label">Theme mode (live preview)</span>
-              <div class="ac-theme-pills">
-                <button class="chip-btn active" data-set-theme="dark" type="button">Dark</button>
-                <button class="chip-btn" data-set-theme="light" type="button">Light</button>
-                <button class="chip-btn" data-set-theme="system" type="button">Follow system</button>
-              </div>
-            </div>
-
-            <div class="ac-group">
-              <span class="ac-label">Accent color — updates the whole page live</span>
-              <div class="swatch-grid" id="accentSwatchGrid"></div>
-              <div class="custom-hex-row">
-                <input type="color" id="customColorPicker" value="#FC9259" aria-label="Custom accent color picker" />
-                <input type="text" id="customHexInput" value="#FC9259" maxlength="7" spellcheck="false" aria-label="Custom hex color" />
-                <span class="contrast-badge" id="contrastBadge">Auto contrast ink ✓</span>
-              </div>
-            </div>
-
-            <div class="ac-group">
-              <span class="ac-label">Hover feedback</span>
-              <div class="ac-toggles">
-                <label class="toggle-check">
-                  <input type="checkbox" id="hoverGlowCheck" checked />
-                  <span>Accent glow on wedges &amp; buttons</span>
-                </label>
-                <label class="toggle-check">
-                  <input type="checkbox" id="hoverSoundCheck" checked />
-                  <span>Quiet hover audio cue (<code>hover.wav</code>)</span>
-                </label>
-              </div>
-              <div class="ac-test-row">
-                <button class="btn btn-primary btn-sm" id="testEffectsBtn" type="button">Test effects</button>
-                <span class="ac-test-caption" id="testEffectsCaption">Click to preview enabled glow &amp; sound</span>
-              </div>
-            </div>
+        <!-- Minimal quick-install command bar -->
+        <div class="install-box" aria-label="Quick install commands">
+          <div class="install-tabs" role="tablist" aria-label="Platform install options">
+            <button type="button" role="tab" class="install-tab is-active" aria-selected="true" data-cmd="nix run github:danny19862025/FileWheel">Nix</button>
+            <button type="button" role="tab" class="install-tab" aria-selected="false" data-cmd="git clone https://github.com/danny19862025/FileWheel.git && cd FileWheel && bash install.sh">Linux</button>
+            <button type="button" role="tab" class="install-tab" aria-selected="false" data-cmd="winget install ImageMagick.ImageMagick Gyan.FFmpeg">Windows engines</button>
           </div>
-
-          <div class="appearance-gallery reveal-item" style="--d: 180ms">
-            <button class="gallery-card" type="button" data-lightbox="assets/filewheel-light.png" data-caption="FileWheel in Light mode with Blue accent highlight">
-              <img src="assets/filewheel-light.png" alt="FileWheel in light mode with blue accent" loading="lazy" />
-              <span>Light mode + Blue accent</span>
-            </button>
-            <button class="gallery-card" type="button" data-lightbox="assets/filewheel-appearance.png" data-caption="Appearance dialog with Dark/Light/System, 8 presets, custom hex, and hover feedback">
-              <img src="assets/filewheel-appearance.png" alt="FileWheel Appearance settings panel" loading="lazy" />
-              <span>Appearance controls</span>
-            </button>
-            <button class="gallery-card" type="button" data-lightbox="assets/filewheel-rounded-buttons.png" data-caption="Rounded wedge buttons with soft shadows and crisp cut-away gaps">
-              <img src="assets/filewheel-rounded-buttons.png" alt="FileWheel rounded wedge buttons" loading="lazy" />
-              <span>Rounded wedges</span>
-            </button>
-            <button class="gallery-card" type="button" data-lightbox="assets/filewheel-hover-preview.png" data-caption="Test effects preview inside the Appearance panel">
-              <img src="assets/filewheel-hover-preview.png" alt="FileWheel hover preview controls" loading="lazy" />
-              <span>Hover feedback test</span>
+          <div class="install-command-row">
+            <code class="install-code" id="install-code">nix run github:danny19862025/FileWheel</code>
+            <button type="button" class="copy-btn" id="copy-btn" aria-label="Copy install command">
+              <span class="copy-label">Copy</span>
             </button>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- SLIDE 6: Cross-Platform Desktop Integration -->
-    <section class="slide" data-title="Linux & Windows" data-index="5">
-      <div class="slide-inner slide-wide">
-        <div class="slide-header compact reveal-item" style="--d: 0ms">
-          <div>
-            <span class="kicker">Native Desktop Integration</span>
-            <h2>One Rust + GTK4 codebase, tailored for both desktops</h2>
-          </div>
-        </div>
-
-        <div class="platform-grid">
-          <article class="platform-card reveal-item" style="--d: 100ms">
-            <div class="pc-head">
-              <span class="pc-icon">🐧</span>
-              <div>
-                <h3>Linux (Wayland &amp; X11)</h3>
-                <span class="pc-sub">Tested on KDE Wayland · Flatpak · Nix Flake · Source</span>
-              </div>
-            </div>
-            <ul class="pc-list">
-              <li><strong>Wayland layer-shell:</strong> Floating drop target and radial wheel use <code>gtk4-layer-shell</code>, with automatic regular GTK window fallback on other compositors.</li>
-              <li><strong>Tray &amp; background mode:</strong> System tray opens the main window or toggles the target; <code>filewheel --background</code> starts target-only.</li>
-              <li><strong>Desktop-aware audio &amp; theme:</strong> Follows XDG Desktop Portal theme changes and desktop event-audio volume via optional <code>libcanberra</code>.</li>
-              <li><strong>Zero global hijacking:</strong> Respects Wayland security boundaries — no global Shift-drag interception, no forced file associations.</li>
-            </ul>
-          </article>
-
-          <article class="platform-card reveal-item" style="--d: 180ms">
-            <div class="pc-head">
-              <span class="pc-icon">🪟</span>
-              <div>
-                <h3>Windows 10 &amp; 11 (x86_64)</h3>
-                <span class="pc-sub">Inno Setup Installer · Portable ZIP · Win32 Native Shell</span>
-              </div>
-            </div>
-            <ul class="pc-list">
-              <li><strong>Always-on-top edge target:</strong> Native Win32 tool-window styling keeps the orange drop target accessible without cluttering your taskbar.</li>
-              <li><strong>Tray &amp; optional sign-in launch:</strong> Close to tray, right-click for Show/Hide target or Quit, with optional startup toggle in the installer.</li>
-              <li><strong>No admin rights needed:</strong> Installs cleanly into <code>%LOCALAPPDATA%\Programs\FileWheel</code> or runs completely unregistered from the Portable ZIP.</li>
-              <li><strong>Automatic engine discovery:</strong> Finds <code>winget</code>-installed engines on <code>PATH</code> or default folders — built-in <code>tar.exe</code> handles ZIP/TAR/GZIP out of the box.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 7: Safety, Privacy & Architecture -->
-    <section class="slide" data-title="Architecture" data-index="6">
-      <div class="slide-inner slide-wide">
-        <div class="slide-header compact reveal-item" style="--d: 0ms">
-          <div>
-            <span class="kicker">Engineered for Trust</span>
-            <h2>Built in Rust with strict safety &amp; zero shell injection</h2>
-          </div>
-        </div>
-
-        <div class="arch-grid">
-          <article class="arch-card reveal-item" style="--d: 80ms">
-            <span class="arch-icon">🛡️</span>
-            <h3>Zero Shell Invocation</h3>
-            <p>Core conversion jobs invoke executable paths with explicit argument arrays — filenames with quotes, spaces, or shell punctuation never touch a shell.</p>
-          </article>
-
-          <article class="arch-card reveal-item" style="--d: 130ms">
-            <span class="arch-icon">📁</span>
-            <h3>Private Staging &amp; Safe Naming</h3>
-            <p>Jobs stage inside private temporary folders, reserve collision-safe output names (<code>_2</code>, <code>_3</code>) without overwriting originals, and clean up failed/cancelled runs.</p>
-          </article>
-
-          <article class="arch-card reveal-item" style="--d: 180ms">
-            <span class="arch-icon">⚡</span>
-            <h3>Process-Group Cancellation</h3>
-            <p>Cancelling a job, hitting a timeout, or quitting mid-run terminates the converter's entire process group (Win32 Job Objects / Unix PGIDs), including child wrappers.</p>
-          </article>
-
-          <article class="arch-card reveal-item" style="--d: 230ms">
-            <span class="arch-icon">🔒</span>
-            <h3>Privacy-First Diagnostics</h3>
-            <p>Local logs record only operation, paths, and outcome — clipboard contents, document text, and converter stderr are never written. Zero telemetry.</p>
-          </article>
-
-          <article class="arch-card reveal-item" style="--d: 280ms">
-            <span class="arch-icon">🧪</span>
-            <h3>Real-File Verification Suite</h3>
-            <p>Backed by <code>cargo test</code>, <code>formats_test.py</code>, <code>--self-test</code>, <code>--smoke-test</code> (real GTK drops &amp; theme regressions), and <code>--sound-test</code>.</p>
-          </article>
-
-          <article class="arch-card reveal-item" style="--d: 330ms">
-            <span class="arch-icon">🧩</span>
-            <h3>Clean Modular Layout</h3>
-            <p><code>engine.rs</code> (capabilities &amp; jobs) · <code>wheel.rs</code> (radial geometry &amp; hit-testing) · <code>layer.rs</code> (Wayland FFI) · <code>appearance.rs</code> · <code>main.rs</code>.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 8: Full Installation Guide (Windows & Linux) -->
-    <section class="slide" data-title="Install Guide" data-index="7">
-      <div class="slide-inner slide-wide">
-        <div class="slide-header compact reveal-item" style="--d: 0ms">
-          <div>
-            <span class="kicker">Step-by-Step Installation Guide</span>
-            <h2>Install FileWheel on Windows &amp; Linux</h2>
-          </div>
-          <div class="install-tabs" role="tablist" aria-label="Installation platform">
-            <button class="chip-btn active" data-install-tab="windows" type="button">🪟 Windows</button>
-            <button class="chip-btn" data-install-tab="source" type="button">🐧 Linux Distros</button>
-            <button class="chip-btn" data-install-tab="flatpak" type="button">📦 Flatpak</button>
-            <button class="chip-btn" data-install-tab="nix" type="button">❄️ Nix</button>
-            <button class="chip-btn" data-install-tab="deps" type="button">📋 All Dependencies</button>
-          </div>
-        </div>
-
-        <div class="install-panels reveal-item" style="--d: 100ms">
-          <!-- Windows Panel -->
-          <div class="install-panel active" data-install-panel="windows">
-            <div class="subtab-bar" role="tablist" aria-label="Windows installation option">
-              <button class="subtab-btn active" data-subtab-group="win" data-subtab="win-installer" type="button">Installer (Recommended)</button>
-              <button class="subtab-btn" data-subtab-group="win" data-subtab="win-portable" type="button">Portable ZIP</button>
-              <button class="subtab-btn" data-subtab-group="win" data-subtab="win-source" type="button">Build from Source (MSYS2)</button>
-            </div>
-
-            <div class="install-two-col">
-              <!-- Left Column: Switches by Windows sub-tab -->
-              <div class="install-card subtab-panel active" data-subtab-panel="win-installer">
-                <h3>Windows Installer (x86_64 · No Admin Needed)</h3>
-                <ol class="install-steps">
-                  <li>Download <strong><code>FileWheel-Setup-x86_64.exe</code></strong> from the latest GitHub release.</li>
-                  <li>Double-click to run. If SmartScreen warns (unsigned), click <strong>More info → Run anyway</strong>.</li>
-                  <li>Follow the wizard — installs per-user into <code>%LOCALAPPDATA%\Programs\FileWheel</code> with optional desktop shortcut &amp; sign-in startup.</li>
-                  <li>Launch <strong>FileWheel</strong> from the Start menu and drag files onto the orange edge target.</li>
-                </ol>
-                <div class="install-actions">
-                  <a href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                    Download FileWheel-Setup-x86_64.exe ↗
-                  </a>
-                </div>
-                <div class="code-head">
-                  <span>Verify SHA-256 (PowerShell)</span>
-                  <button class="copy-btn" data-copy-target="codeWinHash" type="button">Copy</button>
-                </div>
-                <pre id="codeWinHash"><code>Get-FileHash .\FileWheel-Setup-x86_64.exe -Algorithm SHA256</code></pre>
-                <p class="install-note"><strong>Uninstall:</strong> Settings → Apps → Installed apps → FileWheel → Uninstall.</p>
-              </div>
-
-              <div class="install-card subtab-panel" data-subtab-panel="win-portable">
-                <h3>Windows Portable ZIP (Zero Registry Changes)</h3>
-                <ol class="install-steps">
-                  <li>Download <strong><code>FileWheel-windows-x86_64.zip</code></strong> from the latest GitHub release.</li>
-                  <li>Right-click the archive → <strong>Extract All…</strong> (e.g. to <code>C:\Users\&lt;you&gt;\Apps\FileWheel</code>).</li>
-                  <li>Run <strong><code>FileWheel.exe</code></strong> inside the extracted folder.</li>
-                </ol>
-                <div class="install-actions">
-                  <a href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                    Download Portable ZIP ↗
-                  </a>
-                  <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/WINDOWS.md" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                    Windows Guide ↗
-                  </a>
-                </div>
-                <p class="install-note"><strong>Uninstall:</strong> Quit FileWheel from the system tray and delete the extracted folder.</p>
-              </div>
-
-              <div class="install-card subtab-panel" data-subtab-panel="win-source">
-                <h3>Build from Source (MSYS2 UCRT64)</h3>
-                <p>Install <a href="https://www.msys2.org/" target="_blank" rel="noopener noreferrer" class="inline-link">MSYS2</a>, open the <strong>MSYS2 UCRT64</strong> shell, and run:</p>
-                <div class="code-head">
-                  <span>Build &amp; package portable ZIP</span>
-                  <button class="copy-btn" data-copy-target="codeWinBuild" type="button">Copy</button>
-                </div>
-                <pre id="codeWinBuild"><code>pacman -S --needed git zip mingw-w64-ucrt-x86_64-{gtk4,rust,pkgconf,gcc}
-git clone https://github.com/danny19862025/FileWheel.git
-cd FileWheel
-cargo build --release --locked
-bash packaging/windows/package.sh</code></pre>
-                <p class="install-note">Produces <code>dist/FileWheel</code> and <code>dist/FileWheel-windows-x86_64.zip</code>.</p>
-              </div>
-
-              <!-- Right Column: Windows Conversion Engines -->
-              <div class="install-card">
-                <div class="code-head">
-                  <span>Optional Conversion Engines (PowerShell / winget)</span>
-                  <button class="copy-btn" data-copy-target="codeWin" type="button">Copy</button>
-                </div>
-                <pre id="codeWin"><code>winget install -e --id ImageMagick.ImageMagick
-winget install -e --id Gyan.FFmpeg
-winget install -e --id TheDocumentFoundation.LibreOffice
-winget install -e --id oschwartz10612.Poppler
-winget install -e --id Python.Python.3.13
-winget install -e --id QPDF.QPDF</code></pre>
-                <p class="install-note">ZIP/TAR/GZIP use Windows' built-in <code>tar.exe</code> and SHA-256 needs no engine. Restart FileWheel after installing engines — no sign-out needed.</p>
-                <p class="install-note"><strong>Silent install:</strong> <code>FileWheel-Setup-x86_64.exe /VERYSILENT /SUPPRESSMSGBOXES /CURRENTUSER</code></p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Linux Distros & Source Panel -->
-          <div class="install-panel" data-install-panel="source">
-            <div class="subtab-bar" role="tablist" aria-label="Linux distribution">
-              <button class="subtab-btn active" data-subtab-group="linux" data-subtab="distro-arch" type="button">Arch / CachyOS</button>
-              <button class="subtab-btn" data-subtab-group="linux" data-subtab="distro-ubuntu" type="button">Ubuntu / Debian</button>
-              <button class="subtab-btn" data-subtab-group="linux" data-subtab="distro-fedora" type="button">Fedora</button>
-              <button class="subtab-btn" data-subtab-group="linux" data-subtab="distro-suse" type="button">openSUSE</button>
-              <button class="subtab-btn" data-subtab-group="linux" data-subtab="distro-gentoo" type="button">Gentoo</button>
-              <button class="subtab-btn" data-subtab-group="linux" data-subtab="distro-void" type="button">Void</button>
-              <button class="subtab-btn" data-subtab-group="linux" data-subtab="distro-alpine" type="button">Alpine</button>
-            </div>
-
-            <div class="install-two-col">
-              <!-- Left Column: Distro Dependencies -->
-              <div class="install-card subtab-panel active" data-subtab-panel="distro-arch">
-                <div class="code-head">
-                  <span>1. Arch / EndeavourOS / CachyOS / Manjaro</span>
-                  <button class="copy-btn" data-copy-target="codeArch" type="button">Copy</button>
-                </div>
-                <pre id="codeArch"><code>sudo pacman -Syu --needed base-devel git rust gtk4 gtk4-layer-shell \
-  desktop-file-utils xdg-utils imagemagick ffmpeg libreoffice-fresh \
-  poppler libarchive python coreutils qpdf ttf-dejavu libcanberra</code></pre>
-                <p class="install-note">Requires Rust stable, <strong>GTK ≥ 4.10</strong>, <strong>Pango ≥ 1.56</strong>, and <strong>ImageMagick 7</strong> (<code>magick</code>). <code>libreoffice-still</code> also works.</p>
-              </div>
-
-              <div class="install-card subtab-panel" data-subtab-panel="distro-ubuntu">
-                <div class="code-head">
-                  <span>1. Ubuntu 26.04+ / Debian 13 (trixie)+</span>
-                  <button class="copy-btn" data-copy-target="codeUbuntu" type="button">Copy</button>
-                </div>
-                <pre id="codeUbuntu"><code>sudo apt update
-sudo apt install build-essential git cargo rustc pkg-config \
-  libgtk-4-dev libgtk4-layer-shell-dev desktop-file-utils xdg-utils \
-  imagemagick ffmpeg libreoffice poppler-utils libarchive-tools \
-  python3 coreutils qpdf fonts-dejavu-core libcanberra0</code></pre>
-                <p class="install-note">If packaged Rust is older, install current stable via <a href="https://rust-lang.org/tools/install/" target="_blank" rel="noopener noreferrer" class="inline-link">rustup</a>. Older LTS releases should use Flatpak or Nix.</p>
-              </div>
-
-              <div class="install-card subtab-panel" data-subtab-panel="distro-fedora">
-                <div class="code-head">
-                  <span>1. Fedora Workstation / KDE</span>
-                  <button class="copy-btn" data-copy-target="codeFedora" type="button">Copy</button>
-                </div>
-                <pre id="codeFedora"><code>sudo dnf install gcc git rust cargo pkgconf-pkg-config \
-  gtk4-devel gtk4-layer-shell-devel desktop-file-utils xdg-utils \
-  ImageMagick ffmpeg-free libreoffice-writer libreoffice-calc \
-  libreoffice-impress poppler-utils bsdtar python3 coreutils qpdf \
-  dejavu-sans-fonts libcanberra</code></pre>
-                <p class="install-note"><code>ffmpeg-free</code> has fewer codecs; add Fedora multimedia plugins if needed and restart FileWheel.</p>
-              </div>
-
-              <div class="install-card subtab-panel" data-subtab-panel="distro-suse">
-                <div class="code-head">
-                  <span>1. openSUSE Tumbleweed / Slowroll</span>
-                  <button class="copy-btn" data-copy-target="codeSuse" type="button">Copy</button>
-                </div>
-                <pre id="codeSuse"><code>sudo zypper install gcc gcc-c++ make git rust cargo pkg-config \
-  gtk4-devel gtk4-layer-shell-devel desktop-file-utils xdg-utils \
-  ImageMagick ffmpeg libreoffice-writer libreoffice-calc \
-  libreoffice-impress poppler-tools bsdtar python3 coreutils qpdf</code></pre>
-                <p class="install-note">Check <code>zypper search -s gtk4-layer-shell</code> &amp; <code>bsdtar</code> for your repos; Leap users should verify GTK ≥ 4.10 &amp; ImageMagick 7.</p>
-              </div>
-
-              <div class="install-card subtab-panel" data-subtab-panel="distro-gentoo">
-                <div class="code-head">
-                  <span>1. Gentoo (Portage)</span>
-                  <button class="copy-btn" data-copy-target="codeGentoo" type="button">Copy</button>
-                </div>
-                <pre id="codeGentoo"><code>sudo emerge --ask dev-vcs/git dev-lang/rust virtual/pkgconfig \
-  gui-libs/gtk:4 gui-libs/gtk4-layer-shell dev-util/desktop-file-utils \
-  x11-misc/xdg-utils media-gfx/imagemagick media-video/ffmpeg \
-  app-office/libreoffice app-text/poppler app-arch/libarchive \
-  dev-lang/python sys-apps/coreutils app-text/qpdf</code></pre>
-                <p class="install-note">Enable <code>wayland</code> on GTK4, <code>utils</code> on Poppler, and <code>pdfimport</code> on LibreOffice as needed.</p>
-              </div>
-
-              <div class="install-card subtab-panel" data-subtab-panel="distro-void">
-                <div class="code-head">
-                  <span>1. Void Linux (xbps)</span>
-                  <button class="copy-btn" data-copy-target="codeVoid" type="button">Copy</button>
-                </div>
-                <pre id="codeVoid"><code>sudo xbps-install -S
-sudo xbps-install base-devel git rust cargo pkg-config gtk4-devel \
-  gtk4-layer-shell-devel desktop-file-utils xdg-utils ImageMagick \
-  ffmpeg libreoffice poppler bsdtar python3 coreutils qpdf</code></pre>
-                <p class="install-note">Build on the same libc variant (glibc vs musl) that you run.</p>
-              </div>
-
-              <div class="install-card subtab-panel" data-subtab-panel="distro-alpine">
-                <div class="code-head">
-                  <span>1. Alpine Linux (community repo)</span>
-                  <button class="copy-btn" data-copy-target="codeAlpine" type="button">Copy</button>
-                </div>
-                <pre id="codeAlpine"><code>sudo apk add build-base bash git rust cargo pkgconf gtk4.0-dev \
-  gtk4-layer-shell-dev desktop-file-utils xdg-utils imagemagick \
-  ffmpeg libreoffice poppler-utils libarchive-tools python3 \
-  coreutils qpdf font-dejavu</code></pre>
-                <p class="install-note">Use <code>doas</code> if configured; build locally for musl.</p>
-              </div>
-
-              <!-- Right Column: Clone, Install, Run, Update & Uninstall -->
-              <div class="install-card">
-                <div class="code-head">
-                  <span>2. Clone, Build &amp; User-Local Install (No sudo)</span>
-                  <button class="copy-btn" data-copy-target="codeClone" type="button">Copy</button>
-                </div>
-                <pre id="codeClone"><code>git clone https://github.com/danny19862025/FileWheel.git
-cd FileWheel
-bash install.sh
-"$HOME/.local/bin/filewheel"</code></pre>
-                <p class="install-note">Installs to <code>~/.local/bin/filewheel</code> + launcher &amp; icon. Use <code>filewheel --background</code> for target-only mode. Update with <code>git pull &amp;&amp; bash install.sh</code>.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Linux Flatpak Panel -->
-          <div class="install-panel" data-install-panel="flatpak">
-            <div class="install-two-col">
-              <div class="install-card">
-                <h3>Prebuilt x86_64 Flatpak Test Release</h3>
-                <ol class="install-steps">
-                  <li>Install Flatpak for your distro (<a href="https://flatpak.org/setup/" target="_blank" rel="noopener noreferrer" class="inline-link">flatpak.org/setup</a>).</li>
-                  <li>Download <code>FileWheel-full-test-x86_64.flatpak</code> and <code>.sha256</code> into <code>~/Downloads</code>.</li>
-                  <li>Verify checksum reports <strong>OK</strong>, then add Flathub for the shared GNOME 51 runtime and install.</li>
-                </ol>
-                <div class="install-actions">
-                  <a href="https://github.com/danny19862025/FileWheel/releases/tag/flatpak-full-test-1" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                    Download Flatpak Release ↗
-                  </a>
-                </div>
-                <p class="install-note"><strong>Uninstall:</strong> <code>flatpak uninstall --user io.github.danny19862025.FileWheel</code></p>
-              </div>
-              <div class="install-card">
-                <div class="code-head">
-                  <span>Verify, Install &amp; Launch</span>
-                  <button class="copy-btn" data-copy-target="codeFlatpak" type="button">Copy</button>
-                </div>
-                <pre id="codeFlatpak"><code>cd ~/Downloads &amp;&amp; sha256sum -c FileWheel-full-test-x86_64.flatpak.sha256
-flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-flatpak install --user flathub org.gnome.Platform//51
-flatpak install --user ~/Downloads/FileWheel-full-test-x86_64.flatpak
-flatpak run --user --branch=full-test io.github.danny19862025.FileWheel</code></pre>
-                <p class="install-note">Includes home-folder access so converted files save beside your originals.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Nix Panel -->
-          <div class="install-panel" data-install-panel="nix">
-            <div class="install-two-col">
-              <div class="install-card">
-                <h3>Run Instantly with Nix Flakes</h3>
-                <p>Works on NixOS or any Linux distro with Nix enabled. Bundles GTK4, <code>gtk4-layer-shell</code>, and optional <code>libcanberra</code> hover audio support automatically.</p>
-                <div class="install-actions">
-                  <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/NIXOS.md" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                    Read NixOS Guide ↗
-                  </a>
-                </div>
-              </div>
-              <div class="install-card">
-                <div class="code-head">
-                  <span>Run or Install from GitHub Flake</span>
-                  <button class="copy-btn" data-copy-target="codeNix" type="button">Copy</button>
-                </div>
-                <pre id="codeNix"><code># Run immediately without installing
-nix run github:danny19862025/FileWheel
-
-# Or install into your user profile
-nix profile install github:danny19862025/FileWheel</code></pre>
-              </div>
-            </div>
-          </div>
-
-          <!-- All Dependencies Panel -->
-          <div class="install-panel" data-install-panel="deps">
-            <div class="install-two-col">
-              <div class="install-card">
-                <h3>Core Build &amp; Runtime Dependencies</h3>
-                <ul class="deps-list">
-                  <li><strong>Rust &amp; Cargo</strong> — Current stable Rust (Edition 2024)</li>
-                  <li><strong>C toolchain &amp; pkg-config</strong> — <code>gcc</code> / <code>base-devel</code> / MSYS2 UCRT64</li>
-                  <li><strong>GTK4 ≥ 4.10 &amp; Pango ≥ 1.56</strong> — Native UI runtime &amp; dev headers</li>
-                  <li><strong>gtk4-layer-shell</strong> (Linux) — Required at link time (not GTK3 <code>gtk-layer-shell</code>)</li>
-                  <li><strong>Git, Bash, coreutils</strong> — Source build, <code>install.sh</code>, <code>sha256sum</code></li>
-                  <li><strong>desktop-file-utils, xdg-utils &amp; fonts</strong> — Launcher, desktop actions &amp; rendering</li>
-                </ul>
-              </div>
-              <div class="install-card">
-                <h3>Optional Engines &amp; Enhancements</h3>
-                <ul class="deps-list">
-                  <li><strong>ImageMagick 7</strong> (<code>magick</code>) — Image conversions &amp; tools (v6 incompatible)</li>
-                  <li><strong>FFmpeg</strong> (<code>ffmpeg</code>, <code>ffprobe</code>) — Audio, video, GIF &amp; subtitles</li>
-                  <li><strong>LibreOffice</strong> — Documents, slides, spreadsheets, PDF → Office</li>
-                  <li><strong>Poppler</strong> (<code>pdftoppm</code>, <code>pdftotext</code>) — PDF → JPG/PNG/TXT/MD, slides → images</li>
-                  <li><strong>libarchive</strong> (<code>bsdtar</code> / Win <code>tar.exe</code>) — ZIP, TAR, GZIP, RAR input</li>
-                  <li><strong>Python 3</strong> — EPUB, macOS text clippings &amp; gzip adapters</li>
-                  <li><strong>qpdf</strong> — Optional PDF metadata removal · <strong>libcanberra</strong> (Linux) — Hover audio · <strong>curl</strong> — Update check</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <footer class="slide-footer reveal-item" style="--d: 200ms">
-          <span>Created by <strong>Danny Rudd</strong> · MIT License</span>
-          <div class="footer-links">
-            <a href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">Repository</a>
-            <a href="https://github.com/danny19862025/FileWheel/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-            <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/WINDOWS.md" target="_blank" rel="noopener noreferrer">Windows Guide</a>
-            <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">Linux Guide</a>
-          </div>
-        </footer>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         SLIDE 9: MORE APPS BY DANNY
-         ================================================================== -->
-    <section class="slide" data-title="More Apps" data-index="8">
-      <div class="slide-inner slide-wide">
-        <div class="slide-header compact reveal-item" style="--d: 0ms">
-          <div>
-            <span class="kicker">More by Danny</span>
-            <h2>Find more apps I built</h2>
-          </div>
-          <p class="dma-deck-lead">Free, open-source apps with their own websites &mdash; starting with the file and productivity companions that pair best with FileWheel.</p>
-        </div>
-
-        <div class="dma-group reveal-item" style="--d: 60ms">
-          <div class="dma-group-head">
-            <span class="dma-group-label"><span class="dma-related-dot" aria-hidden="true"></span>Related &middot; Files &amp; Quick Utilities</span>
-            <span class="dma-group-sub">Native file management, fast launching, and desktop tools</span>
-          </div>
-          <div class="dma-grid">
-            <article class="dma-card is-related reveal-item" style="--d: 95ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-violet" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-                <span class="dma-badge is-related">Related</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager</a></h3>
-                <p>Fast, modern file manager with tabs, multiple views, instant fuzzy search, quick preview, themes, and locked folders.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Windows</span><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="dma-card is-related reveal-item" style="--d: 130ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-sky" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
-                <span class="dma-badge is-related">Related</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight</a></h3>
-                <p>Fast native Rust + GTK 4 Linux launcher for apps, files, calculations, clipboard pins, and local AI from one shortcut.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/spotlight" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="dma-card is-related reveal-item" style="--d: 165ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-sky" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V4"/></svg></div>
-                <span class="dma-badge is-related">Related</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/easy-notch/" target="_blank" rel="noopener noreferrer">Easy Notch</a></h3>
-                <p>Dynamic Island-style desktop notch for clock, weather, now playing, focus timer, notes, clipboard, and per-app volume mixer.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Windows</span><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="dma-group reveal-item" style="--d: 140ms">
-          <div class="dma-group-head">
-            <span class="dma-group-label">More Apps &amp; Websites</span>
-            <span class="dma-group-sub">Desktop widgets, Linux utilities, and system configurations</span>
-          </div>
-          <div class="dma-grid">
-            <article class="dma-card reveal-item" style="--d: 175ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-indigo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M5.5 9h1"/><path d="M5.5 13h1"/></svg></div>
-                <span class="dma-badge">Sidebar</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/sidestage/" target="_blank" rel="noopener noreferrer">Sidestage</a></h3>
-                <p>Favourite apps and minimized window preview cards tucked cleanly into one edge sidebar, inspired by Stage Manager.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Windows</span><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="dma-card reveal-item" style="--d: 200ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-sky" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-                <span class="dma-badge">Clock</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/still-clock/" target="_blank" rel="noopener noreferrer">Still</a></h3>
-                <p>Quiet, deeply customizable desktop clock widget with 16 presets, zero telemetry, and no admin rights.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Windows</span><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="dma-card reveal-item" style="--d: 225ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-amber" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
-                <span class="dma-badge">Telemetry</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor</a></h3>
-                <p>Always-on-top quiet telemetry widget showing game FPS, CPU &amp; GPU temps, fan speeds, and Bluetooth batteries.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Windows</span><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/prism-monitor" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="dma-card reveal-item" style="--d: 250ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-indigo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg></div>
-                <span class="dma-badge">System</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/ArchEasy/" target="_blank" rel="noopener noreferrer">ArchEasy</a></h3>
-                <p>Rust + GTK 4 software browser and system manager for Arch Linux covering Pacman, AUR, Flatpak, GitHub builds, and backups.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Arch Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="dma-card reveal-item" style="--d: 275ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-violet" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
-                <span class="dma-badge">Dotfiles</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS &amp; Dotfiles</a></h3>
-                <p>Declarative NixOS Flakes, Home Manager, Hyprland &amp; GNOME desktop configs, automated backups, and k3s homelab setup.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">NixOS</span><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/dotfiles" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="dma-card dma-card-all reveal-item" style="--d: 300ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-sky" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.48A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg></div>
-                <span class="dma-badge">@danny19862025</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">All Projects on GitHub</a></h3>
-                <p>Explore every repository, release binary, and upcoming open-source experiment directly on my GitHub profile.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Open Source</span></div>
-                <div class="dma-links">
-                  <span class="dma-visit" aria-hidden="true">Explore &nearr;</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- Floating Bottom Auto-Slide Deck Controls -->
-  <nav class="deck-dock" aria-label="Slide navigation and auto-slide controls">
-    <div class="dock-group">
-      <button class="dock-btn" id="prevSlideBtn" type="button" title="Previous slide (←)" aria-label="Previous slide">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-      </button>
-      <div class="slide-dots" id="slideDots" role="tablist" aria-label="Slides"></div>
-      <button class="dock-btn" id="nextSlideBtn" type="button" title="Next slide (→)" aria-label="Next slide">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-      </button>
-    </div>
-
-    <div class="dock-divider" aria-hidden="true"></div>
-
-    <div class="dock-group">
-      <button class="dock-play-btn" id="autoPlayToggleBtn" type="button" title="Toggle Auto-Slide (Space)" aria-pressed="true">
-        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
-        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-        <span id="autoPlayLabel">Auto</span>
-      </button>
-      <button class="dock-speed-btn" id="speedCycleBtn" type="button" title="Cycle auto-slide interval">
-        <span id="speedLabel">8s</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Slide Overview Modal (Press O) -->
-  <div class="overview-modal" id="overviewModal" hidden aria-modal="true" role="dialog" aria-label="Slide overview">
-    <div class="overview-backdrop" id="overviewBackdrop"></div>
-    <div class="overview-content">
-      <div class="overview-head">
-        <h3>Slide Overview</h3>
-        <button class="icon-btn" id="overviewCloseBtn" type="button" aria-label="Close overview">✕</button>
+  <!-- ================================================================
+       5. FOOTER
+       ================================================================ -->
+  <footer class="site-footer reveal-section">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="FileWheel top">
+          <img src="assets/filewheel.svg" alt="" width="24" height="24" class="brand-mark">
+          <span class="brand-name">FileWheel</span>
+        </a>
+        <p class="footer-note">Created by Danny Rudd · MIT License · Offline by design.</p>
       </div>
-      <div class="overview-grid" id="overviewGrid"></div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/danny19862025/FileWheel/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/WINDOWS.md" target="_blank" rel="noopener noreferrer">Windows Guide</a>
+        <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">Linux Guide</a>
+        <a href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">More Apps</a>
+        <a href="#top" class="back-top">Top ↑</a>
+      </nav>
     </div>
-  </div>
+  </footer>
 
-  <!-- Screenshot Lightbox -->
-  <div class="lightbox-modal" id="lightboxModal" hidden aria-modal="true" role="dialog" aria-label="Screenshot preview">
-    <div class="overview-backdrop" id="lightboxBackdrop"></div>
-    <figure class="lightbox-figure">
-      <button class="lightbox-close" id="lightboxCloseBtn" type="button" aria-label="Close preview">✕</button>
-      <img id="lightboxImg" src="" alt="" />
-      <figcaption id="lightboxCaption"></figcaption>
-    </figure>
-  </div>
-
-  <script src="app.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
