@@ -252,7 +252,7 @@
       const text = codeEl.textContent.trim();
       try {
         await navigator.clipboard.writeText(text);
-        copyLabel.textContent = 'Copied';
+        copyLabel.textContent = tr('Copied');
         copyBtn.classList.add('is-copied');
       } catch {
         const range = document.createRange();
@@ -262,12 +262,12 @@
           selection.removeAllRanges();
           selection.addRange(range);
         }
-        copyLabel.textContent = 'Selected';
+        copyLabel.textContent = tr('Selected');
       }
 
       window.clearTimeout(resetTimer);
       resetTimer = window.setTimeout(() => {
-        copyLabel.textContent = 'Copy';
+        copyLabel.textContent = tr('Copy');
         copyBtn.classList.remove('is-copied');
       }, 2000);
     });

@@ -1,0 +1,55 @@
+1 | FileWheel — Conversor radial de arquivos local
+2 | Um conversor de arquivos radial e nativo em Rust e GTK4 para Linux e Windows, com arrastar e soltar. Offline, de código aberto e sem telemetria.
+3 | Pular para o conteúdo
+5 | Início do FileWheel
+6 | Recursos
+7 | Sobre
+9 | Baixar ↗
+10 | Navegação principal
+11 | Abrir ou fechar o menu de navegação
+12 | Baixar v0.1.0 ↗
+13 | Navegação móvel
+16 | Solte um arquivo. Converta <1>localmente.</1>
+17 | Um conversor de arquivos radial e nativo, encaixado na borda da sua área de trabalho. Arraste do gerenciador de arquivos até o alvo, escolha uma fatia e solte. As cópias ficam ao lado dos originais.
+18 | Código no GitHub
+19 | Conversor radial de imagens do FileWheel no modo escuro, com oito fatias de formato, lista de arquivos na fila e conversão local concluída
+20 | Anel Convert · Modo escuro
+22 | Um só arrasto, do gerenciador de arquivos ao resultado.
+23 | Alvo flutuante na borda
+24 | Arraste um ou vários arquivos do Dolphin, Nautilus ou File Explorer até a borda da tela. Só as operações válidas para aquele tipo de arquivo se abrem em volta do ponteiro.
+25 | Três anéis, um gesto
+26 | Toque em <1>Shift</1>, <2>Ctrl</2> ou <3>Alt</3> enquanto arrasta para alternar entre Convert, Tools e Actions. Redimensione, comprima, remova metadados ou copie caminhos sem abrir nenhuma janela.
+27 | Dez famílias de arquivos
+28 | Imagens, áudio, vídeo, GIFs, PDFs, documentos, apresentações, planilhas, legendas e arquivos compactados. Com ImageMagick, FFmpeg, LibreOffice, Poppler e libarchive no seu computador.
+29 | Offline e sem mexer no original
+30 | O trabalho acontece em uma pasta temporária privada e chega ao lado do original com o sufixo <1>_2</1>, para não repetir nomes. Nada é enviado e nenhum arquivo original é sobrescrito.
+31 | Nativo no Linux e no Windows
+32 | Um só programa em Rust e GTK4 para os dois sistemas: <1>gtk4-layer-shell</1> no Wayland do Linux e janelas de ferramentas Win32 sempre visíveis no Windows, sem precisar de administrador.
+33 | Discreto por padrão
+34 | Brilho colorido opcional, som sutil ao passar o ponteiro no volume do sistema e tema claro ou escuro automático. Roda na bandeja quando você não quer vê-lo.
+35 | Feito em Rust para que arquivos privados nunca saiam do seu computador.
+36 | Converter um PNG em WebP, cortar uma gravação de tela ou remover metadados de um PDF não deveria exigir enviar documentos a um site cheio de anúncios nem caçar opções de terminal.
+37 | O FileWheel chama os motores locais diretamente com argumentos separados, então nomes com espaços, aspas ou pontuação nunca passam por um shell. Cancelar uma tarefa encerra todo o grupo de processos, e um motor ausente só desativa as próprias fatias, sem travar a abertura.
+38 | Tecnologia
+40 | Segurança
+41 | Sem chamadas ao shell · Cancelamento do grupo de processos
+42 | Pacotes
+43 | Instalador e ZIP para Windows · Flatpak · Nix · Código-fonte
+44 | Licença
+45 | MIT · Criado por Danny Rudd
+46 | Roda Actions do FileWheel no modo claro com a fatia Reveal destacada em laranja
+47 | Anel Actions · Modo claro
+49 | Obter o FileWheel
+50 | Pronto quando você <1>arrastar.</1>
+51 | Grátis, com licença MIT, e instala por usuário sem precisar de administrador no Windows 10/11 ou Linux.
+52 | Guia do Windows
+53 | Guia do Linux
+54 | Copiar
+55 | Copiar comando do Nix
+56 | Danny Rudd · Licença MIT
+57 | Versões
+60 | Mais apps
+61 | Topo ↑
+62 | Rodapé
+63 | Copiado
+64 | Selecionado

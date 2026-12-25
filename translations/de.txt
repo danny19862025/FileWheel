@@ -1,0 +1,55 @@
+1 | FileWheel — Lokaler radialer Dateikonverter
+2 | Ein nativer, radialer Dateikonverter in Rust und GTK4 für Linux und Windows, per Drag-and-drop. Offline, Open Source und ohne jede Telemetrie.
+3 | Zum Inhalt springen
+5 | FileWheel-Startseite
+6 | Funktionen
+7 | Über das Projekt
+9 | Download ↗
+10 | Hauptnavigation
+11 | Navigationsmenü umschalten
+12 | Download v0.1.0 ↗
+13 | Mobile Navigation
+16 | Datei ablegen. <1>Lokal</1> umwandeln.
+17 | Ein nativer, radialer Dateikonverter am Rand deines Desktops. Zieh aus dem Dateimanager auf das Ziel, wähl ein Segment und lass los. Kopien landen direkt neben den Originalen.
+18 | Quellcode auf GitHub
+19 | Radialer Bildkonverter von FileWheel im dunklen Modus mit acht Formatsegmenten, Dateiliste in der Warteschlange und fertiger lokaler Umwandlung
+20 | Ring Convert · Dunkler Modus
+22 | Einmal ziehen, vom Dateimanager zum fertigen Ergebnis.
+23 | Schwebendes Ziel am Rand
+24 | Zieh eine oder mehrere Dateien aus Dolphin, Nautilus oder File Explorer an den Bildschirmrand. Rund um den Zeiger öffnen sich nur Aktionen, die zu diesem Dateityp passen.
+25 | Drei Ringe, eine Geste
+26 | Drück beim Ziehen <1>Shift</1>, <2>Ctrl</2> oder <3>Alt</3>, um zwischen Convert, Tools und Actions zu wechseln. Größe ändern, komprimieren, Metadaten entfernen oder Pfade kopieren, ganz ohne Dialog.
+27 | Zehn Dateifamilien
+28 | Bilder, Audio, Video, GIFs, PDFs, Dokumente, Folien, Tabellen, Untertitel und Archive. Mit ImageMagick, FFmpeg, LibreOffice, Poppler und libarchive auf deinem Rechner.
+29 | Offline, das Original bleibt heil
+30 | Gearbeitet wird in einem privaten temporären Ordner. Das Ergebnis landet neben dem Original, mit <1>_2</1> im Namen, damit nichts kollidiert. Nichts wird hochgeladen, keine Quelldatei überschrieben.
+31 | Nativ auf Linux und Windows
+32 | Ein Programm in Rust und GTK4 für beide Desktops: <1>gtk4-layer-shell</1> unter Wayland auf Linux und native Win32-Werkzeugfenster im Vordergrund auf Windows, ohne Administratorrechte.
+33 | Von Haus aus unauffällig
+34 | Auf Wunsch ein farbiges Leuchten, ein leiser Ton beim Überfahren passend zur Systemlautstärke und automatisch helles oder dunkles Theme. Läuft im Infobereich, wenn du es nicht sehen willst.
+35 | In Rust gebaut, damit private Dateien deinen Rechner nie verlassen.
+36 | Ein PNG in WebP umwandeln, eine Bildschirmaufnahme kürzen oder Metadaten aus einer PDF entfernen: Dafür solltest du keine Dokumente auf eine werbefinanzierte Website laden oder Terminaloptionen suchen müssen.
+37 | FileWheel startet lokale Engines direkt mit getrennten Argumenten. Dateinamen mit Leerzeichen, Anführungszeichen oder Satzzeichen berühren so nie eine Shell. Beim Abbrechen endet die ganze Prozessgruppe sauber, und fehlende Engines schalten nur ihre eigenen Segmente ab, ohne den Start zu blockieren.
+38 | Technik
+40 | Sicherheit
+41 | Keine Shell-Aufrufe · Abbruch der ganzen Prozessgruppe
+42 | Pakete
+43 | Windows-Installer und ZIP · Flatpak · Nix · Quellcode
+44 | Lizenz
+45 | MIT · Entwickelt von Danny Rudd
+46 | Rad Actions von FileWheel im hellen Modus, das Segment Reveal ist orange hervorgehoben
+47 | Ring Actions · Heller Modus
+49 | FileWheel holen
+50 | Bereit, sobald du <1>ziehst.</1>
+51 | Kostenlos, unter MIT-Lizenz, Installation pro Benutzer ohne Administratorrechte auf Windows 10/11 oder Linux.
+52 | Windows-Anleitung
+53 | Linux-Anleitung
+54 | Kopieren
+55 | Nix-Befehl kopieren
+56 | Danny Rudd · MIT-Lizenz
+57 | Versionen
+60 | Weitere Apps
+61 | Nach oben ↑
+62 | Fußzeile
+63 | Kopiert
+64 | Markiert

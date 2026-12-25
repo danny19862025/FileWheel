@@ -1,0 +1,10 @@
+{
+  "url": "https://danny19862025.github.io/FileWheel/",
+  "root": "website",
+  "pages": [
+    "index.html"
+  ],
+  "scripts": [
+    "script.js"
+  ]
+}

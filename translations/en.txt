@@ -1,0 +1,64 @@
+1 | FileWheel — Local radial file converter
+2 | A native Rust and GTK4 radial drag-and-drop file converter for Linux and Windows. Offline, open source, and zero telemetry.
+3 | Skip to content
+= | FileWheel
+5 | FileWheel home
+6 | Features
+7 | About
+= | GitHub
+9 | Download ↗
+10 | Primary
+11 | Toggle navigation menu
+12 | Download v0.1.0 ↗
+13 | Mobile navigation
+= | FILEWHEEL 0.1.0
+= | RUST · GTK4 · LINUX & WINDOWS
+16 | Drop a file. Convert <1>locally.</1>
+17 | A native radial file converter tucked to the edge of your desktop. Drag from your file manager onto the target, land on a wedge, and release. Copies save right beside your originals.
+18 | Source on GitHub
+19 | FileWheel dark mode radial image converter showing eight format wedges, queued file list, and completed local conversion
+20 | Convert ring · Dark mode
+= | Shift Convert / Ctrl Tools / Alt Actions
+22 | One drag from file manager to finished output.
+23 | Floating edge target
+24 | Drag one or many files from Dolphin, Nautilus, or File Explorer to the screen edge. Only valid operations for that file family open around your pointer.
+25 | Three rings, one gesture
+26 | Tap <1>Shift</1>, <2>Ctrl</2>, or <3>Alt</3> mid-drag to switch between Convert, Tools, and Actions. Resize, compress, strip metadata, or copy paths without a dialog.
+27 | Ten file families
+28 | Images, audio, video, GIFs, PDFs, documents, slides, sheets, subtitles, and archives. Powered by local ImageMagick, FFmpeg, LibreOffice, Poppler, and libarchive.
+29 | Offline and non-destructive
+30 | Work stages in a private temp folder and lands beside your original with a collision-safe <1>_2</1> suffix. Nothing uploads and no source file is overwritten.
+31 | Native Linux & Windows
+32 | One Rust and GTK4 binary across both desktops: Wayland <1>gtk4-layer-shell</1> on Linux and native always-on-top Win32 tool windows on Windows, with no admin rights needed.
+33 | Quiet by default
+34 | Optional accent glow, subtle desktop-volume hover audio, and automatic light or dark system theme tracking. Runs in the background tray when you want it invisible.
+35 | Built in Rust so private files never leave your machine.
+36 | Converting a PNG to WebP, trimming a screen recording, or removing metadata from a PDF should not mean uploading documents to an ad-supported website or hunting through terminal flags.
+37 | FileWheel invokes local engines directly with explicit argument arrays, so filenames containing spaces, quotes, or punctuation never touch a shell. Cancelling a job terminates its entire process group cleanly, and missing engines simply disable their own wedges without blocking startup.
+38 | Stack
+= | Rust (Edition 2024) + GTK4
+40 | Safety
+41 | Zero shell invocation · Process-group cancellation
+42 | Packaging
+43 | Windows Installer & ZIP · Flatpak · Nix · Source
+44 | License
+45 | MIT · Created by Danny Rudd
+46 | FileWheel Actions wheel in light mode with the Reveal wedge highlighted in orange
+47 | Actions ring · Light mode
+= | Copy Path / Reveal / Open / Preview / Trash
+49 | Get FileWheel
+50 | Ready when you <1>drag.</1>
+51 | Free, MIT licensed, and installs per-user with no admin rights on Windows 10/11 or Linux.
+52 | Windows Guide
+53 | Linux Guide
+54 | Copy
+55 | Copy Nix run command
+56 | Danny Rudd · MIT License
+57 | Releases
+= | Windows
+= | Linux
+60 | More Apps
+61 | Top ↑
+62 | Footer
+63 | Copied
+64 | Selected
