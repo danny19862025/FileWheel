@@ -2,13 +2,14 @@
   'use strict';
 
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const desktopNavQuery = window.matchMedia('(min-width: 781px)');
   const root = document.documentElement;
   const hero = document.getElementById('hero');
   const heroTitle = document.querySelector('[data-reveal-words]');
 
   /**
-   * 1. Split hero headline into masked words while preserving inline wrappers
-   *    (such as <span class="text-accent">) and clean screen-reader text.
+   * Split headline into masked words while preserving inline accent spans
+   * and an uninterrupted aria-label for screen readers.
    */
   function splitHeroWords(heading) {
     if (!heading || heading.dataset.wordsSplit === 'true') return;
@@ -59,23 +60,29 @@
   }
 
   /**
-   * Release will-change after transitions finish so idle layers stay light.
+   * Release will-change after an element's own transition finishes (ignoring bubbled child events).
    */
   function settleAfterTransition(element, fallbackMs = 1500) {
     let settled = false;
+    let timerId = null;
+
     const done = () => {
       if (settled) return;
       settled = true;
+      element.removeEventListener('transitionend', onTransitionEnd);
+      if (timerId !== null) window.clearTimeout(timerId);
       element.classList.add('is-settled');
     };
-    element.addEventListener('transitionend', done, { once: true });
-    window.setTimeout(done, fallbackMs);
+
+    const onTransitionEnd = (event) => {
+      if (event.target !== element) return;
+      done();
+    };
+
+    element.addEventListener('transitionend', onTransitionEnd);
+    timerId = window.setTimeout(done, fallbackMs);
   }
 
-  /**
-   * Reveal everything immediately (used when reduced motion is enabled or
-   * IntersectionObserver is unavailable).
-   */
   function revealAllImmediately() {
     root.classList.remove('js-reveal');
     if (hero) hero.classList.add('is-loaded');
@@ -84,79 +91,69 @@
     });
   }
 
-  /**
-   * Set up all reveal animations via IntersectionObserver.
-   */
-  function initReveals() {
-    if (reducedMotionQuery.matches || !('IntersectionObserver' in window)) {
-      revealAllImmediately();
-      return;
-    }
-
-    // Hero word-by-word load animation
+  function revealHero() {
     splitHeroWords(heroTitle);
 
+    // Double rAF ensures initial hidden transforms commit before transitioning.
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        if (hero) {
-          hero.classList.add('is-loaded');
-          hero.querySelectorAll('.word, .hero-fade').forEach((el) => {
-            settleAfterTransition(el, 1600);
-          });
-        }
+        if (!hero) return;
+        hero.classList.add('is-loaded');
+        hero.querySelectorAll('.word, .hero-fade').forEach((el) => {
+          settleAfterTransition(el, 1600);
+        });
       });
     });
+  }
 
-    // Sections fade in as they scroll into view
-    const sectionObserver = new IntersectionObserver(
-      (entries, observer) => {
+  function observeSections() {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           entry.target.classList.add('is-visible');
           settleAfterTransition(entry.target, 1100);
-          observer.unobserve(entry.target);
+          obs.unobserve(entry.target);
         }
       },
-      {
-        threshold: 0.08,
-        rootMargin: '0px 0px -6% 0px',
-      }
+      { threshold: 0.01, rootMargin: '0px 0px -40px 0px' }
     );
 
     document.querySelectorAll('.reveal-section').forEach((section) => {
-      sectionObserver.observe(section);
+      observer.observe(section);
     });
+    return observer;
+  }
 
-    // Cards appear one after another (staggered per intersecting batch)
+  function observeStaggerCards() {
     const allCards = Array.from(document.querySelectorAll('.stagger-card'));
     const cardOrder = new Map(allCards.map((card, i) => [card, i]));
 
-    const cardObserver = new IntersectionObserver(
-      (entries, observer) => {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
         const entering = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => (cardOrder.get(a.target) || 0) - (cardOrder.get(b.target) || 0));
 
         entering.forEach((entry, batchIndex) => {
           const card = entry.target;
-          const delayMs = batchIndex * 95;
+          const delayMs = batchIndex * 90;
           card.style.setProperty('--stagger-delay', `${delayMs}ms`);
           card.classList.add('is-visible');
           settleAfterTransition(card, delayMs + 1000);
-          observer.unobserve(card);
+          obs.unobserve(card);
         });
       },
-      {
-        threshold: 0.12,
-        rootMargin: '0px 0px -4% 0px',
-      }
+      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
     );
 
-    allCards.forEach((card) => cardObserver.observe(card));
+    allCards.forEach((card) => observer.observe(card));
+    return observer;
+  }
 
-    // Images unmask with a smooth wipe
-    const wipeObserver = new IntersectionObserver(
-      (entries, observer) => {
+  function observeWipes() {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           entry.target.classList.add('is-visible');
@@ -164,35 +161,36 @@
           const curtain = entry.target.querySelector('.wipe-curtain');
           if (img) settleAfterTransition(img, 1400);
           if (curtain) settleAfterTransition(curtain, 1400);
-          observer.unobserve(entry.target);
+          obs.unobserve(entry.target);
         }
       },
-      {
-        threshold: 0.18,
-        rootMargin: '0px 0px -6% 0px',
-      }
+      { threshold: 0.15, rootMargin: '0px 0px -32px 0px' }
     );
 
     document.querySelectorAll('[data-wipe]').forEach((frame) => {
-      wipeObserver.observe(frame);
+      observer.observe(frame);
     });
+    return observer;
+  }
 
-    // Respond dynamically if the user enables prefers-reduced-motion mid-session
+  function initReveals() {
+    if (reducedMotionQuery.matches || !('IntersectionObserver' in window)) {
+      revealAllImmediately();
+      return;
+    }
+
+    revealHero();
+    const observers = [observeSections(), observeStaggerCards(), observeWipes()];
+
     if (typeof reducedMotionQuery.addEventListener === 'function') {
       reducedMotionQuery.addEventListener('change', (event) => {
-        if (event.matches) {
-          sectionObserver.disconnect();
-          cardObserver.disconnect();
-          wipeObserver.disconnect();
-          revealAllImmediately();
-        }
+        if (!event.matches) return;
+        observers.forEach((obs) => obs.disconnect());
+        revealAllImmediately();
       });
     }
   }
 
-  /**
-   * Subtle sticky header border via IntersectionObserver sentinel (no scroll listener).
-   */
   function initHeaderState() {
     const header = document.getElementById('site-header');
     const sentinel = document.querySelector('.top-sentinel');
@@ -209,9 +207,6 @@
     sentinelObserver.observe(sentinel);
   }
 
-  /**
-   * Accessible mobile navigation drawer.
-   */
   function initMobileNav() {
     const toggle = document.querySelector('.menu-toggle');
     const mobileNav = document.getElementById('mobile-nav');
@@ -237,32 +232,21 @@
         toggle.focus();
       }
     });
+
+    if (typeof desktopNavQuery.addEventListener === 'function') {
+      desktopNavQuery.addEventListener('change', (event) => {
+        if (event.matches) setOpen(false);
+      });
+    }
   }
 
-  /**
-   * Minimal CTA quick-install command switcher & clipboard copy.
-   */
-  function initInstallBox() {
-    const tabs = Array.from(document.querySelectorAll('.install-tab'));
-    const codeEl = document.getElementById('install-code');
+  function initCopyCommand() {
+    const codeEl = document.getElementById('cli-cmd');
     const copyBtn = document.getElementById('copy-btn');
     const copyLabel = copyBtn?.querySelector('.copy-label');
-    if (!tabs.length || !codeEl || !copyBtn || !copyLabel) return;
+    if (!codeEl || !copyBtn || !copyLabel) return;
 
     let resetTimer = null;
-
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        tabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', String(active));
-        });
-        codeEl.textContent = tab.dataset.cmd || '';
-        copyLabel.textContent = 'Copy';
-        copyBtn.classList.remove('is-copied');
-      });
-    });
 
     copyBtn.addEventListener('click', async () => {
       const text = codeEl.textContent.trim();
@@ -271,7 +255,6 @@
         copyLabel.textContent = 'Copied';
         copyBtn.classList.add('is-copied');
       } catch {
-        // Fallback selection if clipboard API is restricted on non-HTTPS origins
         const range = document.createRange();
         range.selectNodeContents(codeEl);
         const selection = window.getSelection();
@@ -293,5 +276,5 @@
   initReveals();
   initHeaderState();
   initMobileNav();
-  initInstallBox();
+  initCopyCommand();
 })();
