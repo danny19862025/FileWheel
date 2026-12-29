@@ -120,3 +120,8 @@
 150 | Die neue Datei liegt neben dem Original, und das Original bleibt, wie es war.
 151 | Tour abspielen
 152 | Tour anhalten
+153 | Video
+154 | In 75 Sekunden erklärt.
+155 | Ablegen, auswählen, fertig. Danach Formate, schnelle Werkzeuge, Stapel und Designs, eins nach dem anderen. Mit Musik, aber ohne Sprecher.
+156 | Video zu den Funktionen von FileWheel
+157 | Auf YouTube ansehen

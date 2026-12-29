@@ -120,3 +120,8 @@
 150 | El archivo nuevo se guarda junto al original, y el original queda como estaba.
 151 | Reproducir el recorrido
 152 | Pausar el recorrido
+153 | Vídeo
+154 | Míralo en 75 segundos.
+155 | Suelta, elige y listo. Después, los formatos, las herramientas rápidas, los lotes y los temas, uno tras otro. Tiene música, pero no voz.
+156 | Vídeo de las funciones de FileWheel
+157 | Ver en YouTube

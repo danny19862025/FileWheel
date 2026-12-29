@@ -120,3 +120,8 @@
 150 | O novo arquivo é salvo junto ao original, e o original continua como estava.
 151 | Iniciar o tour
 152 | Pausar o tour
+153 | Vídeo
+154 | Veja em 75 segundos.
+155 | Solte, escolha, pronto. Depois, os formatos, as ferramentas rápidas, os lotes e os temas, um após o outro. Tem música, mas não tem voz.
+156 | Vídeo dos recursos do FileWheel
+157 | Assistir no YouTube

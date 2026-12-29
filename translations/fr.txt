@@ -120,3 +120,8 @@
 150 | Le nouveau fichier est enregistré près de l’original, et l’original reste tel quel.
 151 | Lancer la visite
 152 | Mettre la visite en pause
+153 | Vidéo
+154 | Découvrez-le en 75 secondes.
+155 | Déposez, choisissez, c’est fait. Puis les formats, les outils rapides, les lots et les thèmes, l’un après l’autre. Il y a de la musique, mais pas de voix.
+156 | Vidéo des fonctions de FileWheel
+157 | Voir sur YouTube

@@ -6,6 +6,10 @@ A native **Rust + GTK4** desktop app for converting files and applying quick fil
 
 ![FileWheel showing the image conversion wheel, file list, and a completed conversion](docs/screenshots/filewheel.png)
 
+<a href="https://danny19862025.github.io/FileWheel/#video"><img src="website/assets/filewheel-video-poster.jpg" width="260" alt="Watch FileWheel's features in 75 seconds"></a>
+
+**[▶ Watch the 75-second feature video](https://danny19862025.github.io/FileWheel/#video)** · [Watch on YouTube](https://www.youtube.com/shorts/h3sc9ztfLRg)
+
 See [Installation](#installation) for step-by-step instructions for Windows and Linux. Drag files onto the orange floating target at the right edge of the screen, then move onto a segment of the wheel and release.
 
 FileWheel opens with a 1.8-second logo reveal and warm light rings, followed by a typewriter animation of the header name. Click the intro or press Escape to skip. Desktop settings that disable GTK animations skip both effects. The Ribeye font and its OFL license are bundled in `data/fonts` and embedded in the binary.
