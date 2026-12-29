@@ -5,6 +5,6 @@
     "index.html"
   ],
   "scripts": [
-    "script.js"
+    "script.js", "stack.js"
   ]
 }

@@ -3,17 +3,10 @@
 3 | Saltar al contenido
 5 | Inicio de FileWheel
 6 | Funciones
-7 | Acerca de
-9 | Descargar ↗
 10 | Navegación principal
-11 | Abrir o cerrar el menú de navegación
-12 | Descargar v0.1.0 ↗
-13 | Navegación móvil
 16 | Suelta un archivo. Conviértelo <1>en local.</1>
 17 | Un conversor de archivos radial y nativo, escondido en el borde de tu escritorio. Arrastra desde el gestor de archivos hasta el objetivo, elige una porción y suelta. Las copias se guardan junto a los originales.
-18 | Código en GitHub
 19 | Conversor radial de imágenes de FileWheel en modo oscuro, con ocho porciones de formato, la lista de archivos en cola y una conversión local terminada
-20 | Anillo Convert · Modo oscuro
 22 | Un arrastre, del gestor de archivos al resultado.
 23 | Objetivo flotante en el borde
 24 | Arrastra uno o varios archivos desde Dolphin, Nautilus o File Explorer al borde de la pantalla. Alrededor del puntero solo se abren las operaciones válidas para ese tipo de archivo.
@@ -30,26 +23,100 @@
 35 | Hecho en Rust para que tus archivos privados nunca salgan de tu equipo.
 36 | Convertir un PNG a WebP, recortar una grabación de pantalla o quitar los metadatos de un PDF no debería obligarte a subir documentos a una web llena de anuncios ni a buscar opciones de terminal.
 37 | FileWheel llama a los motores locales directamente con argumentos separados, así que los nombres con espacios, comillas o signos nunca pasan por un shell. Al cancelar una tarea se cierra limpiamente todo su grupo de procesos, y si falta un motor solo se desactivan sus porciones, sin bloquear el arranque.
-38 | Tecnología
-40 | Seguridad
-41 | Sin usar el shell · Cancelación de todo el grupo de procesos
-42 | Paquetes
-43 | Instalador y ZIP para Windows · Flatpak · Nix · Código fuente
-44 | Licencia
-45 | MIT · Creado por Danny Rudd
 46 | Rueda Actions de FileWheel en modo claro con la porción Reveal resaltada en naranja
-47 | Anillo Actions · Modo claro
-49 | Consigue FileWheel
-50 | Listo en cuanto <1>arrastres.</1>
-51 | Gratis, con licencia MIT, y se instala por usuario sin permisos de administrador en Windows 10/11 o Linux.
 52 | Guía de Windows
 53 | Guía de Linux
 54 | Copiar
-55 | Copiar el comando de Nix
 56 | Danny Rudd · Licencia MIT
 57 | Versiones
 60 | Más apps
-61 | Arriba ↑
-62 | Pie de página
 63 | Copiado
 64 | Seleccionado
+65 | Cómo funciona
+66 | Instalar
+67 | Problemas
+68 | Danos una estrella en GitHub
+69 | Invítame a un café
+70 | Descargar para Windows
+71 | Instalar en Linux
+72 | El botón de Windows descarga el instalador (.exe, 32 MB). En Linux son cuatro pasos cortos.
+73 | Windows 10 (1809 o posterior) u 11, de 64 bits
+74 | PC Intel o AMD de 64 bits con Flatpak
+75 | Precio
+76 | Gratis y de código abierto
+77 | Privacidad
+78 | Tus archivos nunca se suben
+79 | Vista por capas: tu archivo, zona de destino, la rueda, motor local, copia nueva
+80 | Cinco capas, de tu archivo a la copia convertida
+81 | Instálalo en cuatro pasos.
+82 | Elige tu sistema. FileWheel se instala solo para tu cuenta.
+83 | Tu sistema
+84 | Instalador (.exe)
+85 | Flatpak, sin compilar
+86 | Instalar en Windows
+87 | Descarga el instalador
+88 | El archivo ocupa 32 MB y se guarda en tu carpeta Descargas.
+89 | Haz doble clic en él
+90 | Windows puede mostrar un aviso azul porque el instalador no está firmado. Haz clic en <1/> y después en <2/>.
+91 | Es un dibujo, no una captura. Así se ve después de pulsar More info.
+92 | Sigue el asistente y abre FileWheel
+93 | No pide contraseña de administrador. Al terminar, abre <1/> desde el menú Inicio.
+94 | Añade los conversores que necesites
+95 | FileWheel convierte con herramientas gratuitas. Abre <1/>, pega las líneas que quieras y reinicia FileWheel.
+96 | Herramienta
+97 | Para qué sirve
+98 | Imágenes
+99 | Audio, vídeo, GIF y subtítulos
+100 | Documentos, presentaciones y hojas de cálculo
+101 | PDF a imágenes o texto
+102 | Archivos EPUB y gzip
+103 | Quitar metadatos de PDF
+104 | Usarlo sin instalar
+105 | Descarga el <1>ZIP portátil</1> (45 MB), extráelo donde quieras y ejecuta <2>FileWheel.exe</2>.
+106 | Comprobar antes la descarga
+107 | Ejecuta esto en PowerShell y compara el resultado con las <1>sumas publicadas</1>.
+108 | Es una versión de prueba de GitHub. Todavía no está en Flathub.
+109 | Prepara Flatpak
+110 | Si tu sistema no tiene Flatpak, <1>configúralo para tu distribución</1>. Después pega esto en una terminal:
+111 | Descarga FileWheel
+112 | El archivo ocupa 189 MB porque ya incluye los conversores. Guárdalo en tu carpeta Descargas.
+113 | Instala el archivo
+114 | Abre FileWheel
+115 | Ábrelo desde el menú de aplicaciones o ejecuta:
+116 | Guarda también el <1>archivo de comprobación</1> en Descargas. Debe decir <2>OK</2>:
+117 | Compilarlo desde el código
+118 | Primero instala lo necesario. Esto es para Arch, CachyOS y Manjaro. Para Ubuntu, Debian, Fedora, Gentoo y otras, usa la <1>guía completa de Linux</1>.
+119 | Después compílalo e instálalo, sin <1>sudo</1>:
+120 | Ejecutarlo con Nix
+121 | Necesita tener activados los flakes, como explica la <1>guía de Nix</1>.
+122 | Si algo sale mal.
+123 | Un formato aparece en gris
+124 | Falta la herramienta de ese formato. Abre <1/> en FileWheel para ver cuál es. Instálala y reinicia FileWheel.
+125 | El objetivo flotante no aparece en GNOME
+126 | GNOME en Wayland no admite ese tipo de ventana. Suelta los archivos en la ventana principal de FileWheel.
+127 | Sigue abierto después de cerrar la ventana
+128 | En Windows, FileWheel se queda en la bandeja, junto al reloj. Haz clic derecho en su icono y elige <1/>.
+129 | ¿Cómo lo quito?
+130 | En Windows, abre Configuración, luego Aplicaciones, luego Aplicaciones instaladas, y desinstala FileWheel. Para el Flatpak de Linux, ejecuta:
+131 | Otra cosa
+132 | Cuéntanos qué intentaste y el mensaje de error exacto en una <1>incidencia de GitHub</1>.
+133 | La vista por capas está adaptada de <1>Agent Layer Stack</1> de InstaLanding.ai (MIT).
+134 | De un arrastre a una *copia lista*.
+135 | Esto es lo que pasa cuando sueltas un archivo. Sigue el recorrido o elige una capa.
+136 | Tu archivo
+137 | Toma *cualquier archivo*.
+138 | Arrastra uno o varios archivos desde tu gestor de archivos. FileWheel conoce diez tipos, de fotos a subtítulos.
+139 | Zona de destino
+140 | Llévalo al *borde de la pantalla*.
+141 | Allí flota un pequeño objetivo sobre las demás ventanas. También puedes soltar archivos en la ventana principal.
+142 | La rueda
+143 | Elige un *formato*.
+144 | La rueda se abre alrededor del puntero y solo ofrece lo que sirve para ese archivo.
+145 | Motor local
+146 | Tu PC hace *el trabajo*.
+147 | Herramientas gratuitas de tu equipo convierten el archivo. No se sube nada, así que también funciona sin conexión.
+148 | Copia nueva
+149 | La copia queda *justo al lado*.
+150 | El archivo nuevo se guarda junto al original, y el original queda como estaba.
+151 | Reproducir el recorrido
+152 | Pausar el recorrido

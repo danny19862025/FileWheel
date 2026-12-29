@@ -1,24 +1,12 @@
 1 | FileWheel — Local radial file converter
 2 | A native Rust and GTK4 radial drag-and-drop file converter for Linux and Windows. Offline, open source, and zero telemetry.
 3 | Skip to content
-= | FileWheel
 5 | FileWheel home
 6 | Features
-7 | About
-= | GitHub
-9 | Download ↗
 10 | Primary
-11 | Toggle navigation menu
-12 | Download v0.1.0 ↗
-13 | Mobile navigation
-= | FILEWHEEL 0.1.0
-= | RUST · GTK4 · LINUX & WINDOWS
 16 | Drop a file. Convert <1>locally.</1>
 17 | A native radial file converter tucked to the edge of your desktop. Drag from your file manager onto the target, land on a wedge, and release. Copies save right beside your originals.
-18 | Source on GitHub
 19 | FileWheel dark mode radial image converter showing eight format wedges, queued file list, and completed local conversion
-20 | Convert ring · Dark mode
-= | Shift Convert / Ctrl Tools / Alt Actions
 22 | One drag from file manager to finished output.
 23 | Floating edge target
 24 | Drag one or many files from Dolphin, Nautilus, or File Explorer to the screen edge. Only valid operations for that file family open around your pointer.
@@ -35,30 +23,100 @@
 35 | Built in Rust so private files never leave your machine.
 36 | Converting a PNG to WebP, trimming a screen recording, or removing metadata from a PDF should not mean uploading documents to an ad-supported website or hunting through terminal flags.
 37 | FileWheel invokes local engines directly with explicit argument arrays, so filenames containing spaces, quotes, or punctuation never touch a shell. Cancelling a job terminates its entire process group cleanly, and missing engines simply disable their own wedges without blocking startup.
-38 | Stack
-= | Rust (Edition 2024) + GTK4
-40 | Safety
-41 | Zero shell invocation · Process-group cancellation
-42 | Packaging
-43 | Windows Installer & ZIP · Flatpak · Nix · Source
-44 | License
-45 | MIT · Created by Danny Rudd
 46 | FileWheel Actions wheel in light mode with the Reveal wedge highlighted in orange
-47 | Actions ring · Light mode
-= | Copy Path / Reveal / Open / Preview / Trash
-49 | Get FileWheel
-50 | Ready when you <1>drag.</1>
-51 | Free, MIT licensed, and installs per-user with no admin rights on Windows 10/11 or Linux.
 52 | Windows Guide
 53 | Linux Guide
 54 | Copy
-55 | Copy Nix run command
 56 | Danny Rudd · MIT License
 57 | Releases
-= | Windows
-= | Linux
 60 | More Apps
-61 | Top ↑
-62 | Footer
 63 | Copied
 64 | Selected
+65 | How it works
+66 | Install
+67 | Troubleshooting
+68 | Star on GitHub
+69 | Buy me a coffee
+70 | Download for Windows
+71 | Install on Linux
+72 | The Windows button downloads the installer (.exe, 32 MB). Linux takes four short steps.
+73 | Windows 10 (1809 or later) or 11, 64-bit
+74 | 64-bit Intel or AMD PC with Flatpak
+75 | Price
+76 | Free and open source
+77 | Privacy
+78 | Your files are never uploaded
+79 | Exploded view of five layers: your file, drop target, the wheel, local engine, new copy
+80 | Five layers, from your file to the converted copy
+81 | Install it in four steps.
+82 | Pick your system. FileWheel installs for your account only.
+83 | Your system
+84 | Installer (.exe)
+85 | Flatpak, no compiling
+86 | Install on Windows
+87 | Download the installer
+88 | The file is 32 MB and lands in your Downloads folder.
+89 | Double-click it
+90 | Windows may show a blue warning, because the installer isn't code-signed. Click <1/>, then <2/>.
+91 | Drawing, not a screenshot. This is the view after you click More info.
+92 | Follow the wizard, then open FileWheel
+93 | It won't ask for an administrator password. When it's done, open <1/> from the Start menu.
+94 | Add the converters you need
+95 | FileWheel uses free tools to do the converting. Open <1/>, paste the lines you want, then restart FileWheel.
+96 | Tool
+97 | Used for
+98 | Images
+99 | Audio, video, GIFs and subtitles
+100 | Documents, slides and spreadsheets
+101 | PDF to images or text
+102 | EPUB and gzip files
+103 | Removing PDF metadata
+104 | Use it without installing
+105 | Download the <1>portable ZIP</1> (45 MB), extract it anywhere and run <2>FileWheel.exe</2>.
+106 | Check the download first
+107 | Run this in PowerShell and compare the result with the <1>published checksums</1>.
+108 | This is a test release from GitHub. It isn't on Flathub yet.
+109 | Get Flatpak ready
+110 | If your system doesn't have Flatpak, <1>set it up for your distribution</1>. Then paste this in a terminal:
+111 | Download FileWheel
+112 | The file is 189 MB, because the converters come inside it. Save it in your Downloads folder.
+113 | Install the file
+114 | Open FileWheel
+115 | Start it from your application menu, or run:
+116 | Save the <1>checksum file</1> in Downloads too. This must say <2>OK</2>:
+117 | Build it from source
+118 | First install what it needs. This is for Arch, CachyOS and Manjaro. For Ubuntu, Debian, Fedora, Gentoo and others, use the <1>full Linux guide</1>.
+119 | Then build and install it, without <1>sudo</1>:
+120 | Run it with Nix
+121 | This needs flakes turned on, as the <1>Nix guide</1> explains.
+122 | If something goes wrong.
+123 | A format is greyed out
+124 | The tool for that format is missing. Open <1/> in FileWheel to see which one. Install it, then restart FileWheel.
+125 | The floating target doesn't show on GNOME
+126 | GNOME on Wayland doesn't support that kind of window. Drop your files on the main FileWheel window instead.
+127 | It keeps running after I close the window
+128 | On Windows, FileWheel stays in the tray next to the clock. Right-click its icon and choose <1/>.
+129 | How do I remove it?
+130 | On Windows, open Settings, then Apps, then Installed apps, and uninstall FileWheel. For the Linux Flatpak, run:
+131 | Something else
+132 | Tell us what you tried and the exact error message in a <1>GitHub issue</1>.
+133 | The layer view is adapted from <1>Agent Layer Stack</1> by InstaLanding.ai (MIT).
+134 | From one drag to a *finished copy*.
+135 | This is what happens when you drop a file. Follow the tour, or pick a layer.
+136 | Your file
+137 | Pick up *any file*.
+138 | Drag one file or many from your file manager. FileWheel knows ten kinds, from photos to subtitles.
+139 | Drop target
+140 | Move to the *screen edge*.
+141 | A small target floats there, on top of your other windows. You can also drop files on the main window.
+142 | The wheel
+143 | Land on a *format*.
+144 | The wheel opens around your pointer and only offers what works for that file.
+145 | Local engine
+146 | Your own PC does *the work*.
+147 | Free tools on your computer convert the file. Nothing is uploaded, so it works offline too.
+148 | New copy
+149 | The copy lands *next to it*.
+150 | The new file is saved beside the original, and the original stays as it was.
+151 | Play the tour
+152 | Pause the tour

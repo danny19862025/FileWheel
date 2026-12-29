@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FileWheel — Lokaler radialer Dateikonverter</title>
   <meta name="description" content="Ein nativer, radialer Dateikonverter in Rust und GTK4 für Linux und Windows, per Drag-and-drop. Offline, Open Source und ohne jede Telemetrie.">
-  <meta name="theme-color" content="#0A0A0A">
+  <meta name="theme-color" content="#090A0D">
   <link rel="icon" type="image/svg+xml" href="../assets/filewheel.svg">
   <link rel="canonical" href="https://danny19862025.github.io/FileWheel/de/">
   <!-- hreflang -->
@@ -21,279 +21,236 @@
   <!-- /hreflang -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script>
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('js-reveal');
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../lang.css">
+  <link rel="stylesheet" href="../stack.css">
+  <link rel="stylesheet" href="../motion.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
-  <div class="top-sentinel" aria-hidden="true"></div>
 
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="FileWheel-Startseite">
-        <img src="../assets/filewheel.svg" alt="" width="24" height="24" class="brand-mark">
-        <span class="brand-name">FileWheel</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Hauptnavigation">
-        <a href="#features">Funktionen</a>
-        <a href="#about">Über das Projekt</a>
-        <a href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="nav-accent" href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer">Download ↗</a>
-      </nav>
-
-      <!-- languages --><details class="lang" translate="no"><summary aria-label="Language: Deutsch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">Deutsch</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de" aria-current="true">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details><!-- /languages -->
-
-      <button class="menu-toggle" type="button" aria-label="Navigationsmenü umschalten" aria-expanded="false" aria-controls="mobile-nav">
-        <span></span>
-        <span></span>
-      </button>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a class="brand" href="#top" aria-label="FileWheel-Startseite"><img src="../assets/filewheel.svg" alt="" width="34" height="34"><span translate="no">FileWheel</span></a>
+    <div class="nav-links">
+      <a href="#layers">So geht's</a>
+      <a href="#install">Installieren</a>
+      <a href="#features">Funktionen</a>
+      <a href="#help">Probleme</a>
     </div>
-
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation" hidden>
-      <div class="container mobile-nav-inner">
-        <a href="#features">Funktionen</a>
-        <a href="#about">Über das Projekt</a>
-        <a href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="nav-accent" href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer">Download v0.1.0 ↗</a>
-      </div>
-    </nav>
-  </header>
+    <div class="nav-end">
+      <!-- languages --><details class="lang" translate="no"><summary aria-label="Language: Deutsch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">Deutsch</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de" aria-current="true">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details><!-- /languages -->
+      <a href="https://github.com/danny19862025/FileWheel" class="btn btn-icon btn-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1L3.2 9.6l6.1-.8z"/></svg><span>Stern auf GitHub geben</span></a>
+      <a href="https://buymeacoffee.com/danny1986" class="btn btn-icon btn-coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2.5M13 3v2.5"/></svg><span>Spendier mir einen Kaffee</span></a>
+      <a href="#install" class="btn btn-nav"><span>Installieren</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v11M7 12.5l5 5 5-5"/></svg></a>
+    </div>
+  </nav>
 
   <main id="main">
-    <section class="hero" id="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="meta-bar hero-fade" style="--hero-delay: 80ms">
-          <span>FILEWHEEL 0.1.0</span>
-          <span>RUST · GTK4 · LINUX &amp; WINDOWS</span>
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>Datei ablegen. <span>Lokal</span> umwandeln.</h1>
+        <p class="lede">Ein nativer, radialer Dateikonverter am Rand deines Desktops. Zieh aus dem Dateimanager auf das Ziel, wähl ein Segment und lass los. Kopien landen direkt neben den Originalen.</p>
+        <div class="cta-row">
+          <a href="https://github.com/danny19862025/FileWheel/releases/latest/download/FileWheel-Setup-x86_64.exe" class="btn btn-primary" data-os="windows">Für Windows herunterladen</a>
+          <a href="#linux" class="btn btn-ghost" data-os="linux">Unter Linux installieren</a>
         </div>
+        <p class="hero-note">Der Windows-Button lädt das Installationsprogramm (.exe, 32 MB). Unter Linux sind es vier kurze Schritte.</p>
+      </div>
+      <div class="scene">
+        <img class="scene-back" src="../assets/filewheel.png" width="820" height="912" alt="Radialer Bildkonverter von FileWheel im dunklen Modus mit acht Formatsegmenten, Dateiliste in der Warteschlange und fertiger lokaler Umwandlung">
+        <img class="scene-front" src="../assets/filewheel-rounded-buttons.png" width="820" height="912" alt="Rad Actions von FileWheel im hellen Modus, das Segment Reveal ist orange hervorgehoben">
+      </div>
+    </header>
 
-        <h1 class="hero-title" id="hero-title" data-reveal-words>
-          Datei ablegen. <span class="text-accent">Lokal</span> umwandeln.
-        </h1>
+    <dl class="specs">
+      <div><dt translate="no">Windows</dt><dd>Windows 10 (ab 1809) oder 11, 64 Bit</dd></div>
+      <div><dt translate="no">Linux</dt><dd>PC mit 64-Bit-Prozessor von Intel oder AMD und Flatpak</dd></div>
+      <div><dt>Preis</dt><dd>Kostenlos und Open Source</dd></div>
+      <div><dt>Datenschutz</dt><dd>Deine Dateien werden nie hochgeladen</dd></div>
+    </dl>
 
-        <div class="hero-footer hero-fade" style="--hero-delay: 480ms">
-          <p class="hero-lead">
-            Ein nativer, radialer Dateikonverter am Rand deines Desktops. Zieh aus dem Dateimanager auf das Ziel, wähl ein Segment und lass los. Kopien landen direkt neben den Originalen.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn-solid" href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer">
-              Download v0.1.0 ↗
-            </a>
-            <a class="text-link" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">
-              Quellcode auf GitHub
-            </a>
-          </div>
+    <section class="sf" id="layers" aria-label="Fünf Ebenen, von deiner Datei zur umgewandelten Kopie">
+      <div class="panel">
+        <div class="slot"></div>
+        <div class="list">
+          <span class="rail" aria-hidden="true"></span>
+          <span class="fill" aria-hidden="true"></span>
+          <span class="cap" aria-hidden="true"></span>
+          <ol></ol>
         </div>
-
-        <figure class="hero-figure">
-          <div class="media-frame reveal-wipe" data-wipe>
-            <img
-              src="../assets/filewheel.png"
-              alt="Radialer Bildkonverter von FileWheel im dunklen Modus mit acht Formatsegmenten, Dateiliste in der Warteschlange und fertiger lokaler Umwandlung"
-              width="796"
-              height="896"
-              loading="eager"
-              decoding="async"
-            >
-            <span class="wipe-curtain" aria-hidden="true"></span>
-          </div>
-          <figcaption class="media-caption">
-            <span>Ring Convert · Dunkler Modus</span>
-            <span class="mono">Shift Convert / Ctrl Tools / Alt Actions</span>
-          </figcaption>
-        </figure>
+      </div>
+      <div class="stage-wrap">
+        <div class="stage">
+          <svg class="grain" aria-hidden="true">
+            <filter id="grain" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+              <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.7 0"/>
+            </filter>
+            <rect width="100%" height="100%" filter="url(#grain)"/>
+          </svg>
+          <div class="glow" aria-hidden="true"></div>
+          <canvas role="img" aria-label="Explosionsansicht mit fünf Ebenen: deine Datei, Ablageziel, das Rad, lokale Engine, neue Kopie"></canvas>
+        </div>
+      </div>
+      <div class="bars">
+        <div class="bars-row"><ol></ol></div>
+        <div class="now" aria-hidden="true"><span class="n mono"></span><span class="t"></span></div>
       </div>
     </section>
 
-    <section class="section reveal-section" id="features" aria-labelledby="features-title">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-index mono">Funktionen</span>
-          <h2 class="section-title" id="features-title">
-            Einmal ziehen, vom Dateimanager zum fertigen Ergebnis.
-          </h2>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature-cell stagger-card">
-            <span class="cell-num mono">01</span>
-            <h3>Schwebendes Ziel am Rand</h3>
-            <p>
-              Zieh eine oder mehrere Dateien aus Dolphin, Nautilus oder File Explorer an den Bildschirmrand. Rund um den Zeiger öffnen sich nur Aktionen, die zu diesem Dateityp passen.
-            </p>
-          </article>
-
-          <article class="feature-cell stagger-card">
-            <span class="cell-num mono">02</span>
-            <h3>Drei Ringe, eine Geste</h3>
-            <p>
-              Drück beim Ziehen <kbd>Shift</kbd>, <kbd>Ctrl</kbd> oder <kbd>Alt</kbd>, um zwischen Convert, Tools und Actions zu wechseln. Größe ändern, komprimieren, Metadaten entfernen oder Pfade kopieren, ganz ohne Dialog.
-            </p>
-          </article>
-
-          <article class="feature-cell stagger-card">
-            <span class="cell-num mono">03</span>
-            <h3>Zehn Dateifamilien</h3>
-            <p>
-              Bilder, Audio, Video, GIFs, PDFs, Dokumente, Folien, Tabellen, Untertitel und Archive. Mit ImageMagick, FFmpeg, LibreOffice, Poppler und libarchive auf deinem Rechner.
-            </p>
-          </article>
-
-          <article class="feature-cell stagger-card">
-            <span class="cell-num mono">04</span>
-            <h3>Offline, das Original bleibt heil</h3>
-            <p>
-              Gearbeitet wird in einem privaten temporären Ordner. Das Ergebnis landet neben dem Original, mit <code>_2</code> im Namen, damit nichts kollidiert. Nichts wird hochgeladen, keine Quelldatei überschrieben.
-            </p>
-          </article>
-
-          <article class="feature-cell stagger-card">
-            <span class="cell-num mono">05</span>
-            <h3>Nativ auf Linux und Windows</h3>
-            <p>
-              Ein Programm in Rust und GTK4 für beide Desktops: <code>gtk4-layer-shell</code> unter Wayland auf Linux und native Win32-Werkzeugfenster im Vordergrund auf Windows, ohne Administratorrechte.
-            </p>
-          </article>
-
-          <article class="feature-cell stagger-card">
-            <span class="cell-num mono">06</span>
-            <h3>Von Haus aus unauffällig</h3>
-            <p>
-              Auf Wunsch ein farbiges Leuchten, ein leiser Ton beim Überfahren passend zur Systemlautstärke und automatisch helles oder dunkles Theme. Läuft im Infobereich, wenn du es nicht sehen willst.
-            </p>
-          </article>
-        </div>
+    <section class="section wrap" id="install">
+      <div class="section-head">
+        <h2>In vier Schritten installiert.</h2>
+        <p class="lede">Wähl dein System. FileWheel wird nur für dein Benutzerkonto installiert.</p>
       </div>
-    </section>
+      <div class="guide">
+        <fieldset class="os-pick">
+          <legend class="sr">Dein System</legend>
+          <label><input type="radio" name="os" id="os-windows" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.6l7.3-1v6.9H3.5zM12.6 4.3l7.9-1.1v8.3h-7.9zM3.5 13.1h7.3V20l-7.3-1zM12.6 13.1h7.9v8.2l-7.9-1.1z"/></svg><span><b translate="no">Windows</b><small>Installationsprogramm (.exe)</small></span></label>
+          <label><input type="radio" name="os" id="os-linux"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5h17v14h-17zM7 9.5l3 2.5-3 2.5M12 15h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b translate="no">Linux</b><small>Flatpak, ohne Kompilieren</small></span></label>
+        </fieldset>
 
-    <section class="section reveal-section" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-index mono">Über das Projekt</span>
-          <h2 class="section-title about-statement" id="about-title">
-            In Rust gebaut, damit private Dateien deinen Rechner nie verlassen.
-          </h2>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-copy">
-            <p>
-              Ein PNG in WebP umwandeln, eine Bildschirmaufnahme kürzen oder Metadaten aus einer PDF entfernen: Dafür solltest du keine Dokumente auf eine werbefinanzierte Website laden oder Terminaloptionen suchen müssen.
-            </p>
-            <p>
-              FileWheel startet lokale Engines direkt mit getrennten Argumenten. Dateinamen mit Leerzeichen, Anführungszeichen oder Satzzeichen berühren so nie eine Shell. Beim Abbrechen endet die ganze Prozessgruppe sauber, und fehlende Engines schalten nur ihre eigenen Segmente ab, ohne den Start zu blockieren.
-            </p>
-
-            <dl class="ledger">
-              <div class="ledger-row stagger-card">
-                <dt>Technik</dt>
-                <dd>Rust (Edition 2024) + GTK4</dd>
-              </div>
-              <div class="ledger-row stagger-card">
-                <dt>Sicherheit</dt>
-                <dd>Keine Shell-Aufrufe · Abbruch der ganzen Prozessgruppe</dd>
-              </div>
-              <div class="ledger-row stagger-card">
-                <dt>Pakete</dt>
-                <dd>Windows-Installer und ZIP · Flatpak · Nix · Quellcode</dd>
-              </div>
-              <div class="ledger-row stagger-card">
-                <dt>Lizenz</dt>
-                <dd>MIT · Entwickelt von Danny Rudd</dd>
-              </div>
-            </dl>
-          </div>
-
-          <figure class="about-figure">
-            <div class="media-frame reveal-wipe" data-wipe>
-              <img
-                src="../assets/filewheel-rounded-buttons.png"
-                alt="Rad Actions von FileWheel im hellen Modus, das Segment Reveal ist orange hervorgehoben"
-                width="796"
-                height="896"
-                loading="lazy"
-                decoding="async"
-              >
-              <span class="wipe-curtain" aria-hidden="true"></span>
+        <div class="parts">
+          <section class="part" id="windows">
+            <h3>Unter Windows installieren</h3>
+            <ol>
+              <li value="1"><h4>Installationsprogramm herunterladen</h4><p>Die Datei ist 32 MB groß und landet im Ordner Downloads.</p>
+                <a href="https://github.com/danny19862025/FileWheel/releases/latest/download/FileWheel-Setup-x86_64.exe" class="btn btn-primary btn-file" translate="no">FileWheel-Setup-x86_64.exe</a></li>
+              <li value="2"><h4>Doppelklick darauf</h4><p>Windows zeigt vielleicht eine blaue Warnung, weil das Programm nicht signiert ist. Klick auf <strong translate="no">More info</strong> und dann auf <strong translate="no">Run anyway</strong>.</p>
+                <figure class="mock">
+                  <div class="mock-screen" role="img" aria-label="Windows warning with More info clicked and the Run anyway button highlighted" translate="no">
+                    <p class="mock-title">Windows protected your PC</p>
+                    <p>App: FileWheel-Setup-x86_64.exe<br>Publisher: Unknown publisher</p>
+                    <p class="mock-buttons"><span class="on">Run anyway</span><span>Don't run</span></p>
+                  </div>
+                  <figcaption>Zeichnung, kein Screenshot. So sieht es nach dem Klick auf More info aus.</figcaption>
+                </figure></li>
+              <li value="3"><h4>Dem Assistenten folgen, dann FileWheel öffnen</h4><p>Ein Administratorpasswort wird nicht verlangt. Öffne danach <strong translate="no">FileWheel</strong> über das Startmenü.</p></li>
+              <li value="4"><h4>Die nötigen Konverter hinzufügen</h4><p>FileWheel wandelt mit kostenlosen Programmen um. Öffne <strong translate="no">PowerShell</strong>, füg die gewünschten Zeilen ein und starte FileWheel neu.</p>
+                <pre><code>winget install -e --id ImageMagick.ImageMagick
+winget install -e --id Gyan.FFmpeg
+winget install -e --id TheDocumentFoundation.LibreOffice
+winget install -e --id oschwartz10612.Poppler
+winget install -e --id Python.Python.3.13
+winget install -e --id QPDF.QPDF</code></pre>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th scope="col">Programm</th><th scope="col">Wofür</th></tr></thead>
+                    <tbody>
+                    <tr><td translate="no">ImageMagick</td><td>Bilder</td></tr>
+                    <tr><td translate="no">FFmpeg</td><td>Audio, Video, GIFs und Untertitel</td></tr>
+                    <tr><td translate="no">LibreOffice</td><td>Dokumente, Folien und Tabellen</td></tr>
+                    <tr><td translate="no">Poppler</td><td>PDF zu Bildern oder Text</td></tr>
+                    <tr><td translate="no">Python 3</td><td>EPUB- und gzip-Dateien</td></tr>
+                    <tr><td translate="no">QPDF</td><td>PDF-Metadaten entfernen</td></tr>
+                    </tbody>
+                  </table>
+                </div></li>
+            </ol>
+            <div class="faq">
+              <details><summary>Ohne Installation nutzen</summary><p>Lade das <a href="https://github.com/danny19862025/FileWheel/releases/latest/download/FileWheel-windows-x86_64.zip">portable ZIP</a> (45 MB) herunter, entpack es an einem beliebigen Ort und starte <code>FileWheel.exe</code>.</p></details>
+              <details><summary>Download vorher prüfen</summary><p>Führ das in PowerShell aus und vergleich das Ergebnis mit den <a href="https://github.com/danny19862025/FileWheel/releases/latest/download/FileWheel-windows-SHA256SUMS.txt">veröffentlichten Prüfsummen</a>.</p><pre><code>Get-FileHash ~\Downloads\FileWheel-Setup-x86_64.exe -Algorithm SHA256</code></pre></details>
             </div>
-            <figcaption class="media-caption">
-              <span>Ring Actions · Heller Modus</span>
-              <span class="mono">Copy Path / Reveal / Open / Preview / Trash</span>
-            </figcaption>
-          </figure>
+          </section>
+
+          <section class="part" id="linux">
+            <h3>Unter Linux installieren</h3>
+            <p class="part-note">Das ist eine Testversion von GitHub. Auf Flathub gibt es sie noch nicht.</p>
+            <ol>
+              <li value="1"><h4>Flatpak vorbereiten</h4><p>Falls dein System kein Flatpak hat, <a href="https://flatpak.org/setup/">richte es für deine Distribution ein</a>. Füg dann das in ein Terminal ein:</p>
+                <pre><code>flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+flatpak install --user flathub org.gnome.Platform//51</code></pre></li>
+              <li value="2"><h4>FileWheel herunterladen</h4><p>Die Datei ist 189 MB groß, weil die Konverter schon enthalten sind. Speichere sie im Ordner Downloads.</p>
+                <a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-1/FileWheel-full-test-x86_64.flatpak" class="btn btn-primary btn-file" translate="no">FileWheel-full-test-x86_64.flatpak</a></li>
+              <li value="3"><h4>Datei installieren</h4>
+                <pre><code>flatpak install --user ~/Downloads/FileWheel-full-test-x86_64.flatpak</code></pre></li>
+              <li value="4"><h4>FileWheel öffnen</h4><p>Starte es über das Anwendungsmenü oder mit:</p>
+                <pre><code>flatpak run --user --branch=full-test io.github.danny19862025.FileWheel</code></pre></li>
+            </ol>
+            <div class="faq">
+              <details><summary>Download vorher prüfen</summary><p>Speichere auch die <a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-1/FileWheel-full-test-x86_64.flatpak.sha256">Prüfsummendatei</a> in Downloads. Hier muss <code>OK</code> stehen:</p><pre><code>cd ~/Downloads
+sha256sum -c FileWheel-full-test-x86_64.flatpak.sha256</code></pre></details>
+              <details><summary>Aus dem Quellcode bauen</summary><p>Installier zuerst die Voraussetzungen. Das hier gilt für Arch, CachyOS und Manjaro. Für Ubuntu, Debian, Fedora, Gentoo und andere nimm die <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/INSTALL.md">vollständige Linux-Anleitung</a>.</p><pre><code>sudo pacman -Syu --needed base-devel git rust gtk4 gtk4-layer-shell \
+  desktop-file-utils xdg-utils imagemagick ffmpeg libreoffice-fresh \
+  poppler libarchive python coreutils qpdf ttf-dejavu</code></pre><p>Dann bauen und installieren, ohne <code>sudo</code>:</p><pre><code>git clone https://github.com/danny19862025/FileWheel.git
+cd FileWheel
+bash install.sh</code></pre></details>
+              <details><summary>Mit Nix starten</summary><p>Dafür müssen Flakes aktiviert sein, wie in der <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/NIXOS.md">Nix-Anleitung</a> beschrieben.</p><pre><code>nix run github:danny19862025/FileWheel</code></pre></details>
+            </div>
+          </section>
         </div>
       </div>
     </section>
 
-    <section class="section section-cta reveal-section" id="download" aria-labelledby="cta-title">
-      <div class="container cta-grid">
-        <div>
-          <span class="section-index mono">FileWheel holen</span>
-          <h2 class="cta-title" id="cta-title">
-            Bereit, sobald du <span class="text-accent">ziehst.</span>
-          </h2>
-        </div>
+    <section class="section wrap" id="features">
+      <div class="section-head">
+        <h2>Einmal ziehen, vom Dateimanager zum fertigen Ergebnis.</h2>
+      </div>
+      <div class="features">
+        <article><h3>Schwebendes Ziel am Rand</h3> <p> Zieh eine oder mehrere Dateien aus Dolphin, Nautilus oder File Explorer an den Bildschirmrand. Rund um den Zeiger öffnen sich nur Aktionen, die zu diesem Dateityp passen. </p></article>
+        <article><h3>Drei Ringe, eine Geste</h3> <p> Drück beim Ziehen <kbd>Shift</kbd>, <kbd>Ctrl</kbd> oder <kbd>Alt</kbd>, um zwischen Convert, Tools und Actions zu wechseln. Größe ändern, komprimieren, Metadaten entfernen oder Pfade kopieren, ganz ohne Dialog. </p></article>
+        <article><h3>Zehn Dateifamilien</h3> <p> Bilder, Audio, Video, GIFs, PDFs, Dokumente, Folien, Tabellen, Untertitel und Archive. Mit ImageMagick, FFmpeg, LibreOffice, Poppler und libarchive auf deinem Rechner. </p></article>
+        <article><h3>Offline, das Original bleibt heil</h3> <p> Gearbeitet wird in einem privaten temporären Ordner. Das Ergebnis landet neben dem Original, mit <code>_2</code> im Namen, damit nichts kollidiert. Nichts wird hochgeladen, keine Quelldatei überschrieben. </p></article>
+        <article><h3>Nativ auf Linux und Windows</h3> <p> Ein Programm in Rust und GTK4 für beide Desktops: <code>gtk4-layer-shell</code> unter Wayland auf Linux und native Win32-Werkzeugfenster im Vordergrund auf Windows, ohne Administratorrechte. </p></article>
+        <article><h3>Von Haus aus unauffällig</h3> <p> Auf Wunsch ein farbiges Leuchten, ein leiser Ton beim Überfahren passend zur Systemlautstärke und automatisch helles oder dunkles Theme. Läuft im Infobereich, wenn du es nicht sehen willst. </p></article>
+      </div>
+    </section>
 
-        <div class="cta-body">
-          <p class="cta-lead">
-            Kostenlos, unter MIT-Lizenz, Installation pro Benutzer ohne Administratorrechte auf Windows 10/11 oder Linux.
-          </p>
+    <section class="section wrap" id="about">
+      <div class="section-head">
+        <h2>In Rust gebaut, damit private Dateien deinen Rechner nie verlassen.</h2>
+      </div>
+      <div class="about">
+          <p> Ein PNG in WebP umwandeln, eine Bildschirmaufnahme kürzen oder Metadaten aus einer PDF entfernen: Dafür solltest du keine Dokumente auf eine werbefinanzierte Website laden oder Terminaloptionen suchen müssen. </p>
+          <p> FileWheel startet lokale Engines direkt mit getrennten Argumenten. Dateinamen mit Leerzeichen, Anführungszeichen oder Satzzeichen berühren so nie eine Shell. Beim Abbrechen endet die ganze Prozessgruppe sauber, und fehlende Engines schalten nur ihre eigenen Segmente ab, ohne den Start zu blockieren. </p>
+      </div>
+    </section>
 
-          <div class="cta-actions">
-            <a class="btn-solid" href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer">
-              Download v0.1.0 ↗
-            </a>
-            <a class="text-link" href="https://github.com/danny19862025/FileWheel/blob/main/docs/WINDOWS.md" target="_blank" rel="noopener noreferrer">
-              Windows-Anleitung
-            </a>
-            <a class="text-link" href="https://github.com/danny19862025/FileWheel/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">
-              Linux-Anleitung
-            </a>
-          </div>
-
-          <div class="cli-line">
-            <code id="cli-cmd">nix run github:danny19862025/FileWheel</code>
-            <button type="button" class="copy-btn" id="copy-btn" aria-label="Nix-Befehl kopieren">
-              <span class="copy-label" aria-live="polite">Kopieren</span>
-            </button>
-          </div>
-        </div>
+    <section class="section wrap" id="help">
+      <div class="section-head"><h2>Wenn etwas schiefgeht.</h2></div>
+      <div class="faq">
+        <details><summary>Ein Format ist ausgegraut</summary><p>Das Programm für dieses Format fehlt. Öffne <strong translate="no">Conversion engines</strong> in FileWheel, um zu sehen, welches. Installier es und starte FileWheel neu.</p></details>
+        <details><summary>Das schwebende Ziel erscheint unter GNOME nicht</summary><p>GNOME unter Wayland unterstützt diese Art Fenster nicht. Leg deine Dateien stattdessen im Hauptfenster von FileWheel ab.</p></details>
+        <details><summary>Es läuft weiter, obwohl ich das Fenster geschlossen habe</summary><p>Unter Windows bleibt FileWheel im Infobereich neben der Uhr. Klick mit rechts auf das Symbol und wähl <strong translate="no">Quit</strong>.</p></details>
+        <details><summary>Wie entferne ich es?</summary><p>Öffne unter Windows die Einstellungen, dann Apps, dann Installierte Apps und deinstallier FileWheel. Für das Flatpak unter Linux gilt:</p><pre><code>flatpak uninstall --user io.github.danny19862025.FileWheel</code></pre></details>
+        <details><summary>Etwas anderes</summary><p>Schreib uns in einem <a href="https://github.com/danny19862025/FileWheel/issues">GitHub-Issue</a>, was du versucht hast und wie die Fehlermeldung genau lautet.</p></details>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer reveal-section">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <span class="brand-name">FileWheel</span>
-        <span class="footer-meta">Danny Rudd · MIT-Lizenz</span>
-      </div>
-
-      <nav class="footer-links" aria-label="Fußzeile">
-        <a href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/danny19862025/FileWheel/releases" target="_blank" rel="noopener noreferrer">Versionen</a>
-        <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/WINDOWS.md" target="_blank" rel="noopener noreferrer">Windows</a>
-        <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">Linux</a>
-        <a href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">Weitere Apps</a>
-        <a href="#top" class="back-top">Nach oben ↑</a>
-      </nav>
-    </div>
+  <footer class="footer wrap">
+    <p><a href="https://github.com/danny19862025/FileWheel" translate="no">GitHub</a> <a href="https://github.com/danny19862025/FileWheel/releases">Versionen</a> <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/WINDOWS.md">Windows-Anleitung</a> <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/INSTALL.md">Linux-Anleitung</a> <a href="https://github.com/danny19862025">Weitere Apps</a></p>
+    <p>Danny Rudd · MIT-Lizenz</p>
+    <p>Die Ebenenansicht basiert auf <a href="https://instalanding.ai/components/agent-layer-stack">Agent Layer Stack</a> von InstaLanding.ai (MIT).</p>
   </footer>
 
   <script type="application/json" id="js-text">{
+ "Copy": "Kopieren",
  "Copied": "Kopiert",
  "Selected": "Markiert",
- "Copy": "Kopieren"
+ "From one drag to a *finished copy*.": "Einmal ziehen, *fertige Kopie*.",
+ "This is what happens when you drop a file. Follow the tour, or pick a layer.": "Das passiert, wenn du eine Datei ablegst. Folge der Tour oder wähl eine Ebene.",
+ "Your file": "Deine Datei",
+ "Pick up *any file*.": "Nimm *irgendeine Datei*.",
+ "Drag one file or many from your file manager. FileWheel knows ten kinds, from photos to subtitles.": "Zieh eine oder mehrere Dateien aus dem Dateimanager. FileWheel kennt zehn Arten, von Fotos bis Untertiteln.",
+ "Drop target": "Ablageziel",
+ "Move to the *screen edge*.": "Ab an den *Bildschirmrand*.",
+ "A small target floats there, on top of your other windows. You can also drop files on the main window.": "Dort schwebt ein kleines Ziel über deinen anderen Fenstern. Du kannst Dateien auch im Hauptfenster ablegen.",
+ "The wheel": "Das Rad",
+ "Land on a *format*.": "Wähl ein *Format*.",
+ "The wheel opens around your pointer and only offers what works for that file.": "Das Rad öffnet sich um den Zeiger und zeigt nur, was für diese Datei möglich ist.",
+ "Local engine": "Lokale Engine",
+ "Your own PC does *the work*.": "Dein PC macht *die Arbeit*.",
+ "Free tools on your computer convert the file. Nothing is uploaded, so it works offline too.": "Kostenlose Programme auf deinem Rechner wandeln die Datei um. Nichts wird hochgeladen, also klappt es auch offline.",
+ "New copy": "Neue Kopie",
+ "The copy lands *next to it*.": "Die Kopie landet *direkt daneben*.",
+ "The new file is saved beside the original, and the original stays as it was.": "Die neue Datei liegt neben dem Original, und das Original bleibt, wie es war.",
+ "Play the tour": "Tour abspielen",
+ "Pause the tour": "Tour anhalten"
 }</script>
   <script src="../i18n.js" defer></script>
   <script src="../script.js" defer></script>
+  <script src="../stack.js" defer></script>
+  <script src="../motion.js" defer></script>
 </body>
 </html>

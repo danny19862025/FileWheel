@@ -3,17 +3,10 @@
 3 | Zum Inhalt springen
 5 | FileWheel-Startseite
 6 | Funktionen
-7 | Über das Projekt
-9 | Download ↗
 10 | Hauptnavigation
-11 | Navigationsmenü umschalten
-12 | Download v0.1.0 ↗
-13 | Mobile Navigation
 16 | Datei ablegen. <1>Lokal</1> umwandeln.
 17 | Ein nativer, radialer Dateikonverter am Rand deines Desktops. Zieh aus dem Dateimanager auf das Ziel, wähl ein Segment und lass los. Kopien landen direkt neben den Originalen.
-18 | Quellcode auf GitHub
 19 | Radialer Bildkonverter von FileWheel im dunklen Modus mit acht Formatsegmenten, Dateiliste in der Warteschlange und fertiger lokaler Umwandlung
-20 | Ring Convert · Dunkler Modus
 22 | Einmal ziehen, vom Dateimanager zum fertigen Ergebnis.
 23 | Schwebendes Ziel am Rand
 24 | Zieh eine oder mehrere Dateien aus Dolphin, Nautilus oder File Explorer an den Bildschirmrand. Rund um den Zeiger öffnen sich nur Aktionen, die zu diesem Dateityp passen.
@@ -30,26 +23,100 @@
 35 | In Rust gebaut, damit private Dateien deinen Rechner nie verlassen.
 36 | Ein PNG in WebP umwandeln, eine Bildschirmaufnahme kürzen oder Metadaten aus einer PDF entfernen: Dafür solltest du keine Dokumente auf eine werbefinanzierte Website laden oder Terminaloptionen suchen müssen.
 37 | FileWheel startet lokale Engines direkt mit getrennten Argumenten. Dateinamen mit Leerzeichen, Anführungszeichen oder Satzzeichen berühren so nie eine Shell. Beim Abbrechen endet die ganze Prozessgruppe sauber, und fehlende Engines schalten nur ihre eigenen Segmente ab, ohne den Start zu blockieren.
-38 | Technik
-40 | Sicherheit
-41 | Keine Shell-Aufrufe · Abbruch der ganzen Prozessgruppe
-42 | Pakete
-43 | Windows-Installer und ZIP · Flatpak · Nix · Quellcode
-44 | Lizenz
-45 | MIT · Entwickelt von Danny Rudd
 46 | Rad Actions von FileWheel im hellen Modus, das Segment Reveal ist orange hervorgehoben
-47 | Ring Actions · Heller Modus
-49 | FileWheel holen
-50 | Bereit, sobald du <1>ziehst.</1>
-51 | Kostenlos, unter MIT-Lizenz, Installation pro Benutzer ohne Administratorrechte auf Windows 10/11 oder Linux.
 52 | Windows-Anleitung
 53 | Linux-Anleitung
 54 | Kopieren
-55 | Nix-Befehl kopieren
 56 | Danny Rudd · MIT-Lizenz
 57 | Versionen
 60 | Weitere Apps
-61 | Nach oben ↑
-62 | Fußzeile
 63 | Kopiert
 64 | Markiert
+65 | So geht's
+66 | Installieren
+67 | Probleme
+68 | Stern auf GitHub geben
+69 | Spendier mir einen Kaffee
+70 | Für Windows herunterladen
+71 | Unter Linux installieren
+72 | Der Windows-Button lädt das Installationsprogramm (.exe, 32 MB). Unter Linux sind es vier kurze Schritte.
+73 | Windows 10 (ab 1809) oder 11, 64 Bit
+74 | PC mit 64-Bit-Prozessor von Intel oder AMD und Flatpak
+75 | Preis
+76 | Kostenlos und Open Source
+77 | Datenschutz
+78 | Deine Dateien werden nie hochgeladen
+79 | Explosionsansicht mit fünf Ebenen: deine Datei, Ablageziel, das Rad, lokale Engine, neue Kopie
+80 | Fünf Ebenen, von deiner Datei zur umgewandelten Kopie
+81 | In vier Schritten installiert.
+82 | Wähl dein System. FileWheel wird nur für dein Benutzerkonto installiert.
+83 | Dein System
+84 | Installationsprogramm (.exe)
+85 | Flatpak, ohne Kompilieren
+86 | Unter Windows installieren
+87 | Installationsprogramm herunterladen
+88 | Die Datei ist 32 MB groß und landet im Ordner Downloads.
+89 | Doppelklick darauf
+90 | Windows zeigt vielleicht eine blaue Warnung, weil das Programm nicht signiert ist. Klick auf <1/> und dann auf <2/>.
+91 | Zeichnung, kein Screenshot. So sieht es nach dem Klick auf More info aus.
+92 | Dem Assistenten folgen, dann FileWheel öffnen
+93 | Ein Administratorpasswort wird nicht verlangt. Öffne danach <1/> über das Startmenü.
+94 | Die nötigen Konverter hinzufügen
+95 | FileWheel wandelt mit kostenlosen Programmen um. Öffne <1/>, füg die gewünschten Zeilen ein und starte FileWheel neu.
+96 | Programm
+97 | Wofür
+98 | Bilder
+99 | Audio, Video, GIFs und Untertitel
+100 | Dokumente, Folien und Tabellen
+101 | PDF zu Bildern oder Text
+102 | EPUB- und gzip-Dateien
+103 | PDF-Metadaten entfernen
+104 | Ohne Installation nutzen
+105 | Lade das <1>portable ZIP</1> (45 MB) herunter, entpack es an einem beliebigen Ort und starte <2>FileWheel.exe</2>.
+106 | Download vorher prüfen
+107 | Führ das in PowerShell aus und vergleich das Ergebnis mit den <1>veröffentlichten Prüfsummen</1>.
+108 | Das ist eine Testversion von GitHub. Auf Flathub gibt es sie noch nicht.
+109 | Flatpak vorbereiten
+110 | Falls dein System kein Flatpak hat, <1>richte es für deine Distribution ein</1>. Füg dann das in ein Terminal ein:
+111 | FileWheel herunterladen
+112 | Die Datei ist 189 MB groß, weil die Konverter schon enthalten sind. Speichere sie im Ordner Downloads.
+113 | Datei installieren
+114 | FileWheel öffnen
+115 | Starte es über das Anwendungsmenü oder mit:
+116 | Speichere auch die <1>Prüfsummendatei</1> in Downloads. Hier muss <2>OK</2> stehen:
+117 | Aus dem Quellcode bauen
+118 | Installier zuerst die Voraussetzungen. Das hier gilt für Arch, CachyOS und Manjaro. Für Ubuntu, Debian, Fedora, Gentoo und andere nimm die <1>vollständige Linux-Anleitung</1>.
+119 | Dann bauen und installieren, ohne <1>sudo</1>:
+120 | Mit Nix starten
+121 | Dafür müssen Flakes aktiviert sein, wie in der <1>Nix-Anleitung</1> beschrieben.
+122 | Wenn etwas schiefgeht.
+123 | Ein Format ist ausgegraut
+124 | Das Programm für dieses Format fehlt. Öffne <1/> in FileWheel, um zu sehen, welches. Installier es und starte FileWheel neu.
+125 | Das schwebende Ziel erscheint unter GNOME nicht
+126 | GNOME unter Wayland unterstützt diese Art Fenster nicht. Leg deine Dateien stattdessen im Hauptfenster von FileWheel ab.
+127 | Es läuft weiter, obwohl ich das Fenster geschlossen habe
+128 | Unter Windows bleibt FileWheel im Infobereich neben der Uhr. Klick mit rechts auf das Symbol und wähl <1/>.
+129 | Wie entferne ich es?
+130 | Öffne unter Windows die Einstellungen, dann Apps, dann Installierte Apps und deinstallier FileWheel. Für das Flatpak unter Linux gilt:
+131 | Etwas anderes
+132 | Schreib uns in einem <1>GitHub-Issue</1>, was du versucht hast und wie die Fehlermeldung genau lautet.
+133 | Die Ebenenansicht basiert auf <1>Agent Layer Stack</1> von InstaLanding.ai (MIT).
+134 | Einmal ziehen, *fertige Kopie*.
+135 | Das passiert, wenn du eine Datei ablegst. Folge der Tour oder wähl eine Ebene.
+136 | Deine Datei
+137 | Nimm *irgendeine Datei*.
+138 | Zieh eine oder mehrere Dateien aus dem Dateimanager. FileWheel kennt zehn Arten, von Fotos bis Untertiteln.
+139 | Ablageziel
+140 | Ab an den *Bildschirmrand*.
+141 | Dort schwebt ein kleines Ziel über deinen anderen Fenstern. Du kannst Dateien auch im Hauptfenster ablegen.
+142 | Das Rad
+143 | Wähl ein *Format*.
+144 | Das Rad öffnet sich um den Zeiger und zeigt nur, was für diese Datei möglich ist.
+145 | Lokale Engine
+146 | Dein PC macht *die Arbeit*.
+147 | Kostenlose Programme auf deinem Rechner wandeln die Datei um. Nichts wird hochgeladen, also klappt es auch offline.
+148 | Neue Kopie
+149 | Die Kopie landet *direkt daneben*.
+150 | Die neue Datei liegt neben dem Original, und das Original bleibt, wie es war.
+151 | Tour abspielen
+152 | Tour anhalten

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FileWheel — 本地径向文件转换器</title>
   <meta name="description" content="使用 Rust 和 GTK4 编写的原生径向文件转换器，支持拖放，适用于 Linux 和 Windows。离线、开源、零遥测。">
-  <meta name="theme-color" content="#0A0A0A">
+  <meta name="theme-color" content="#090A0D">
   <link rel="icon" type="image/svg+xml" href="../assets/filewheel.svg">
   <link rel="canonical" href="https://danny19862025.github.io/FileWheel/zh/">
   <!-- hreflang -->
@@ -19,278 +19,235 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://danny19862025.github.io/FileWheel/zh/">
   <link rel="alternate" hreflang="x-default" href="https://danny19862025.github.io/FileWheel/">
   <!-- /hreflang -->
-  <script>
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('js-reveal');
-    }
-  </script>
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../lang.css">
+  <link rel="stylesheet" href="../stack.css">
+  <link rel="stylesheet" href="../motion.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳到正文</a>
-  <div class="top-sentinel" aria-hidden="true"></div>
 
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="FileWheel 首页">
-        <img src="../assets/filewheel.svg" alt="" width="24" height="24" class="brand-mark">
-        <span class="brand-name">FileWheel</span>
-      </a>
-
-      <nav class="site-nav" aria-label="主导航">
-        <a href="#features">功能</a>
-        <a href="#about">关于</a>
-        <a href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="nav-accent" href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer">下载 ↗</a>
-      </nav>
-
-      <!-- languages --><details class="lang" translate="no"><summary aria-label="Language: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">简体中文</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简体中文</a></li></ul></details><!-- /languages -->
-
-      <button class="menu-toggle" type="button" aria-label="切换导航菜单" aria-expanded="false" aria-controls="mobile-nav">
-        <span></span>
-        <span></span>
-      </button>
+  <nav class="nav" aria-label="主导航">
+    <a class="brand" href="#top" aria-label="FileWheel 首页"><img src="../assets/filewheel.svg" alt="" width="34" height="34"><span translate="no">FileWheel</span></a>
+    <div class="nav-links">
+      <a href="#layers">工作原理</a>
+      <a href="#install">安装</a>
+      <a href="#features">功能</a>
+      <a href="#help">疑难解答</a>
     </div>
-
-    <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
-      <div class="container mobile-nav-inner">
-        <a href="#features">功能</a>
-        <a href="#about">关于</a>
-        <a href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="nav-accent" href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer">下载 v0.1.0 ↗</a>
-      </div>
-    </nav>
-  </header>
+    <div class="nav-end">
+      <!-- languages --><details class="lang" translate="no"><summary aria-label="Language: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">简体中文</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简体中文</a></li></ul></details><!-- /languages -->
+      <a href="https://github.com/danny19862025/FileWheel" class="btn btn-icon btn-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1L3.2 9.6l6.1-.8z"/></svg><span>在 GitHub 上加星</span></a>
+      <a href="https://buymeacoffee.com/danny1986" class="btn btn-icon btn-coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2.5M13 3v2.5"/></svg><span>请我喝杯咖啡</span></a>
+      <a href="#install" class="btn btn-nav"><span>安装</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v11M7 12.5l5 5 5-5"/></svg></a>
+    </div>
+  </nav>
 
   <main id="main">
-    <section class="hero" id="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="meta-bar hero-fade" style="--hero-delay: 80ms">
-          <span>FILEWHEEL 0.1.0</span>
-          <span>RUST · GTK4 · LINUX &amp; WINDOWS</span>
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>拖入文件，<span>本地转换。</span></h1>
+        <p class="lede">一款停靠在桌面边缘的原生径向文件转换器。从文件管理器拖到目标上，移到某个扇区后松开。副本会直接保存在原文件旁边。</p>
+        <div class="cta-row">
+          <a href="https://github.com/danny19862025/FileWheel/releases/latest/download/FileWheel-Setup-x86_64.exe" class="btn btn-primary" data-os="windows">下载 Windows 版</a>
+          <a href="#linux" class="btn btn-ghost" data-os="linux">在 Linux 上安装</a>
         </div>
+        <p class="hero-note">Windows 按钮会下载安装程序（.exe，32 MB）。Linux 只需四个简短步骤。</p>
+      </div>
+      <div class="scene">
+        <img class="scene-back" src="../assets/filewheel.png" width="820" height="912" alt="深色模式下的 FileWheel 径向图片转换器，显示八个格式扇区、排队文件列表和已完成的本地转换">
+        <img class="scene-front" src="../assets/filewheel-rounded-buttons.png" width="820" height="912" alt="浅色模式下的 FileWheel Actions 转盘，Reveal 扇区以橙色高亮">
+      </div>
+    </header>
 
-        <h1 class="hero-title" id="hero-title" data-reveal-words>
-          拖入文件，<span class="text-accent">本地转换。</span>
-        </h1>
+    <dl class="specs">
+      <div><dt translate="no">Windows</dt><dd>Windows 10（1809 或更高版本）或 11，64 位</dd></div>
+      <div><dt translate="no">Linux</dt><dd>装有 Flatpak 的 64 位 Intel 或 AMD 电脑</dd></div>
+      <div><dt>价格</dt><dd>免费且开源</dd></div>
+      <div><dt>隐私</dt><dd>你的文件绝不会被上传</dd></div>
+    </dl>
 
-        <div class="hero-footer hero-fade" style="--hero-delay: 480ms">
-          <p class="hero-lead">
-            一款停靠在桌面边缘的原生径向文件转换器。从文件管理器拖到目标上，移到某个扇区后松开。副本会直接保存在原文件旁边。
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn-solid" href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer">
-              下载 v0.1.0 ↗
-            </a>
-            <a class="text-link" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">
-              GitHub 源代码
-            </a>
-          </div>
+    <section class="sf" id="layers" aria-label="五个层次，从你的文件到转换后的副本">
+      <div class="panel">
+        <div class="slot"></div>
+        <div class="list">
+          <span class="rail" aria-hidden="true"></span>
+          <span class="fill" aria-hidden="true"></span>
+          <span class="cap" aria-hidden="true"></span>
+          <ol></ol>
         </div>
-
-        <figure class="hero-figure">
-          <div class="media-frame reveal-wipe" data-wipe>
-            <img
-              src="../assets/filewheel.png"
-              alt="深色模式下的 FileWheel 径向图片转换器，显示八个格式扇区、排队文件列表和已完成的本地转换"
-              width="796"
-              height="896"
-              loading="eager"
-              decoding="async"
-            >
-            <span class="wipe-curtain" aria-hidden="true"></span>
-          </div>
-          <figcaption class="media-caption">
-            <span>Convert 环 · 深色模式</span>
-            <span class="mono">Shift Convert / Ctrl Tools / Alt Actions</span>
-          </figcaption>
-        </figure>
+      </div>
+      <div class="stage-wrap">
+        <div class="stage">
+          <svg class="grain" aria-hidden="true">
+            <filter id="grain" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+              <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.7 0"/>
+            </filter>
+            <rect width="100%" height="100%" filter="url(#grain)"/>
+          </svg>
+          <div class="glow" aria-hidden="true"></div>
+          <canvas role="img" aria-label="五层分解图：你的文件、拖放目标、转盘、本地引擎、新副本"></canvas>
+        </div>
+      </div>
+      <div class="bars">
+        <div class="bars-row"><ol></ol></div>
+        <div class="now" aria-hidden="true"><span class="n mono"></span><span class="t"></span></div>
       </div>
     </section>
 
-    <section class="section reveal-section" id="features" aria-labelledby="features-title">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-index mono">功能</span>
-          <h2 class="section-title" id="features-title">
-            一次拖动，从文件管理器直达成品。
-          </h2>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature-cell stagger-card">
-            <span class="cell-num mono">01</span>
-            <h3>悬浮的边缘目标</h3>
-            <p>
-              从 Dolphin、Nautilus 或 File Explorer 把一个或多个文件拖到屏幕边缘。指针周围只会展开适用于该类文件的操作。
-            </p>
-          </article>
-
-          <article class="feature-cell stagger-card">
-            <span class="cell-num mono">02</span>
-            <h3>三个环，一个手势</h3>
-            <p>
-              拖动途中按 <kbd>Shift</kbd>、<kbd>Ctrl</kbd> 或 <kbd>Alt</kbd>，即可在 Convert、Tools 和 Actions 之间切换。无需对话框就能调整大小、压缩、清除元数据或复制路径。
-            </p>
-          </article>
-
-          <article class="feature-cell stagger-card">
-            <span class="cell-num mono">03</span>
-            <h3>十类文件</h3>
-            <p>
-              图片、音频、视频、GIF、PDF、文档、幻灯片、表格、字幕和压缩包。由本机的 ImageMagick、FFmpeg、LibreOffice、Poppler 和 libarchive 驱动。
-            </p>
-          </article>
-
-          <article class="feature-cell stagger-card">
-            <span class="cell-num mono">04</span>
-            <h3>离线，不动原文件</h3>
-            <p>
-              处理过程在私有临时文件夹中进行，结果以 <code>_2</code> 后缀保存在原文件旁，避免重名。不上传任何内容，也不覆盖任何源文件。
-            </p>
-          </article>
-
-          <article class="feature-cell stagger-card">
-            <span class="cell-num mono">05</span>
-            <h3>Linux 与 Windows 原生支持</h3>
-            <p>
-              两种桌面共用一个 Rust 和 GTK4 程序：Linux 上使用 Wayland 的 <code>gtk4-layer-shell</code>，Windows 上使用始终置顶的原生 Win32 工具窗口，无需管理员权限。
-            </p>
-          </article>
-
-          <article class="feature-cell stagger-card">
-            <span class="cell-num mono">06</span>
-            <h3>默认安静</h3>
-            <p>
-              可选的彩色光晕、跟随系统音量的轻微悬停音效，以及自动跟随系统的浅色或深色主题。不想看到它时，可在后台托盘中运行。
-            </p>
-          </article>
-        </div>
+    <section class="section wrap" id="install">
+      <div class="section-head">
+        <h2>四步完成安装。</h2>
+        <p class="lede">选择你的系统。FileWheel 只为你的账户安装。</p>
       </div>
-    </section>
+      <div class="guide">
+        <fieldset class="os-pick">
+          <legend class="sr">你的系统</legend>
+          <label><input type="radio" name="os" id="os-windows" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.6l7.3-1v6.9H3.5zM12.6 4.3l7.9-1.1v8.3h-7.9zM3.5 13.1h7.3V20l-7.3-1zM12.6 13.1h7.9v8.2l-7.9-1.1z"/></svg><span><b translate="no">Windows</b><small>安装程序（.exe）</small></span></label>
+          <label><input type="radio" name="os" id="os-linux"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5h17v14h-17zM7 9.5l3 2.5-3 2.5M12 15h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b translate="no">Linux</b><small>Flatpak，无需编译</small></span></label>
+        </fieldset>
 
-    <section class="section reveal-section" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-index mono">关于</span>
-          <h2 class="section-title about-statement" id="about-title">
-            用 Rust 打造，私人文件永不离开你的电脑。
-          </h2>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-copy">
-            <p>
-              把 PNG 转成 WebP、剪短录屏或清除 PDF 的元数据，不应该意味着把文档上传到满是广告的网站，或翻找终端参数。
-            </p>
-            <p>
-              FileWheel 以明确的参数数组直接调用本地引擎，因此含空格、引号或标点的文件名绝不会经过 shell。取消任务会干净地结束整个进程组；缺少某个引擎时只会停用它自己的扇区，不会妨碍启动。
-            </p>
-
-            <dl class="ledger">
-              <div class="ledger-row stagger-card">
-                <dt>技术栈</dt>
-                <dd>Rust (Edition 2024) + GTK4</dd>
-              </div>
-              <div class="ledger-row stagger-card">
-                <dt>安全</dt>
-                <dd>不调用 shell · 整个进程组一并取消</dd>
-              </div>
-              <div class="ledger-row stagger-card">
-                <dt>打包</dt>
-                <dd>Windows 安装程序和 ZIP · Flatpak · Nix · 源代码</dd>
-              </div>
-              <div class="ledger-row stagger-card">
-                <dt>许可证</dt>
-                <dd>MIT · 由 Danny Rudd 制作</dd>
-              </div>
-            </dl>
-          </div>
-
-          <figure class="about-figure">
-            <div class="media-frame reveal-wipe" data-wipe>
-              <img
-                src="../assets/filewheel-rounded-buttons.png"
-                alt="浅色模式下的 FileWheel Actions 转盘，Reveal 扇区以橙色高亮"
-                width="796"
-                height="896"
-                loading="lazy"
-                decoding="async"
-              >
-              <span class="wipe-curtain" aria-hidden="true"></span>
+        <div class="parts">
+          <section class="part" id="windows">
+            <h3>在 Windows 上安装</h3>
+            <ol>
+              <li value="1"><h4>下载安装程序</h4><p>文件大小为 32 MB，会保存到“下载”文件夹。</p>
+                <a href="https://github.com/danny19862025/FileWheel/releases/latest/download/FileWheel-Setup-x86_64.exe" class="btn btn-primary btn-file" translate="no">FileWheel-Setup-x86_64.exe</a></li>
+              <li value="2"><h4>双击打开</h4><p>安装程序没有代码签名，Windows 可能会显示蓝色警告。点击 <strong translate="no">More info</strong>，再点击 <strong translate="no">Run anyway</strong>。</p>
+                <figure class="mock">
+                  <div class="mock-screen" role="img" aria-label="Windows warning with More info clicked and the Run anyway button highlighted" translate="no">
+                    <p class="mock-title">Windows protected your PC</p>
+                    <p>App: FileWheel-Setup-x86_64.exe<br>Publisher: Unknown publisher</p>
+                    <p class="mock-buttons"><span class="on">Run anyway</span><span>Don't run</span></p>
+                  </div>
+                  <figcaption>这是示意图，不是截图。点击 More info 后会看到这个画面。</figcaption>
+                </figure></li>
+              <li value="3"><h4>按向导操作，然后打开 FileWheel</h4><p>不需要管理员密码。完成后，从“开始”菜单打开 <strong translate="no">FileWheel</strong>。</p></li>
+              <li value="4"><h4>添加你需要的转换工具</h4><p>FileWheel 使用免费工具进行转换。打开 <strong translate="no">PowerShell</strong>，粘贴需要的命令行，然后重启 FileWheel。</p>
+                <pre><code>winget install -e --id ImageMagick.ImageMagick
+winget install -e --id Gyan.FFmpeg
+winget install -e --id TheDocumentFoundation.LibreOffice
+winget install -e --id oschwartz10612.Poppler
+winget install -e --id Python.Python.3.13
+winget install -e --id QPDF.QPDF</code></pre>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th scope="col">工具</th><th scope="col">用途</th></tr></thead>
+                    <tbody>
+                    <tr><td translate="no">ImageMagick</td><td>图片</td></tr>
+                    <tr><td translate="no">FFmpeg</td><td>音频、视频、GIF 和字幕</td></tr>
+                    <tr><td translate="no">LibreOffice</td><td>文档、幻灯片和表格</td></tr>
+                    <tr><td translate="no">Poppler</td><td>PDF 转图片或文本</td></tr>
+                    <tr><td translate="no">Python 3</td><td>EPUB 和 gzip 文件</td></tr>
+                    <tr><td translate="no">QPDF</td><td>清除 PDF 元数据</td></tr>
+                    </tbody>
+                  </table>
+                </div></li>
+            </ol>
+            <div class="faq">
+              <details><summary>免安装使用</summary><p>下载<a href="https://github.com/danny19862025/FileWheel/releases/latest/download/FileWheel-windows-x86_64.zip">便携版 ZIP</a>（45 MB），解压到任意位置，然后运行 <code>FileWheel.exe</code>。</p></details>
+              <details><summary>先校验下载的文件</summary><p>在 PowerShell 中运行此命令，并与<a href="https://github.com/danny19862025/FileWheel/releases/latest/download/FileWheel-windows-SHA256SUMS.txt">公布的校验和</a>对比。</p><pre><code>Get-FileHash ~\Downloads\FileWheel-Setup-x86_64.exe -Algorithm SHA256</code></pre></details>
             </div>
-            <figcaption class="media-caption">
-              <span>Actions 环 · 浅色模式</span>
-              <span class="mono">Copy Path / Reveal / Open / Preview / Trash</span>
-            </figcaption>
-          </figure>
+          </section>
+
+          <section class="part" id="linux">
+            <h3>在 Linux 上安装</h3>
+            <p class="part-note">这是 GitHub 上的测试版，尚未上架 Flathub。</p>
+            <ol>
+              <li value="1"><h4>准备 Flatpak</h4><p>如果系统里没有 Flatpak，请先<a href="https://flatpak.org/setup/">为你的发行版安装</a>。然后在终端中粘贴：</p>
+                <pre><code>flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+flatpak install --user flathub org.gnome.Platform//51</code></pre></li>
+              <li value="2"><h4>下载 FileWheel</h4><p>文件大小为 189 MB，因为已内置转换工具。请保存到“下载”文件夹（Downloads）。</p>
+                <a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-1/FileWheel-full-test-x86_64.flatpak" class="btn btn-primary btn-file" translate="no">FileWheel-full-test-x86_64.flatpak</a></li>
+              <li value="3"><h4>安装文件</h4>
+                <pre><code>flatpak install --user ~/Downloads/FileWheel-full-test-x86_64.flatpak</code></pre></li>
+              <li value="4"><h4>打开 FileWheel</h4><p>从应用菜单启动，或运行：</p>
+                <pre><code>flatpak run --user --branch=full-test io.github.danny19862025.FileWheel</code></pre></li>
+            </ol>
+            <div class="faq">
+              <details><summary>先校验下载的文件</summary><p>把<a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-1/FileWheel-full-test-x86_64.flatpak.sha256">校验文件</a>也保存到 Downloads。结果必须显示 <code>OK</code>：</p><pre><code>cd ~/Downloads
+sha256sum -c FileWheel-full-test-x86_64.flatpak.sha256</code></pre></details>
+              <details><summary>从源代码构建</summary><p>先安装依赖。以下命令适用于 Arch、CachyOS 和 Manjaro。Ubuntu、Debian、Fedora、Gentoo 等请参阅<a href="https://github.com/danny19862025/FileWheel/blob/main/docs/INSTALL.md">完整的 Linux 指南</a>。</p><pre><code>sudo pacman -Syu --needed base-devel git rust gtk4 gtk4-layer-shell \
+  desktop-file-utils xdg-utils imagemagick ffmpeg libreoffice-fresh \
+  poppler libarchive python coreutils qpdf ttf-dejavu</code></pre><p>然后构建并安装，不要使用 <code>sudo</code>：</p><pre><code>git clone https://github.com/danny19862025/FileWheel.git
+cd FileWheel
+bash install.sh</code></pre></details>
+              <details><summary>用 Nix 运行</summary><p>需要启用 flakes，详见 <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/NIXOS.md">Nix 指南</a>。</p><pre><code>nix run github:danny19862025/FileWheel</code></pre></details>
+            </div>
+          </section>
         </div>
       </div>
     </section>
 
-    <section class="section section-cta reveal-section" id="download" aria-labelledby="cta-title">
-      <div class="container cta-grid">
-        <div>
-          <span class="section-index mono">获取 FileWheel</span>
-          <h2 class="cta-title" id="cta-title">
-            一<span class="text-accent">拖</span>即用。
-          </h2>
-        </div>
+    <section class="section wrap" id="features">
+      <div class="section-head">
+        <h2>一次拖动，从文件管理器直达成品。</h2>
+      </div>
+      <div class="features">
+        <article><h3>悬浮的边缘目标</h3> <p> 从 Dolphin、Nautilus 或 File Explorer 把一个或多个文件拖到屏幕边缘。指针周围只会展开适用于该类文件的操作。 </p></article>
+        <article><h3>三个环，一个手势</h3> <p> 拖动途中按 <kbd>Shift</kbd>、<kbd>Ctrl</kbd> 或 <kbd>Alt</kbd>，即可在 Convert、Tools 和 Actions 之间切换。无需对话框就能调整大小、压缩、清除元数据或复制路径。 </p></article>
+        <article><h3>十类文件</h3> <p> 图片、音频、视频、GIF、PDF、文档、幻灯片、表格、字幕和压缩包。由本机的 ImageMagick、FFmpeg、LibreOffice、Poppler 和 libarchive 驱动。 </p></article>
+        <article><h3>离线，不动原文件</h3> <p> 处理过程在私有临时文件夹中进行，结果以 <code>_2</code> 后缀保存在原文件旁，避免重名。不上传任何内容，也不覆盖任何源文件。 </p></article>
+        <article><h3>Linux 与 Windows 原生支持</h3> <p> 两种桌面共用一个 Rust 和 GTK4 程序：Linux 上使用 Wayland 的 <code>gtk4-layer-shell</code>，Windows 上使用始终置顶的原生 Win32 工具窗口，无需管理员权限。 </p></article>
+        <article><h3>默认安静</h3> <p> 可选的彩色光晕、跟随系统音量的轻微悬停音效，以及自动跟随系统的浅色或深色主题。不想看到它时，可在后台托盘中运行。 </p></article>
+      </div>
+    </section>
 
-        <div class="cta-body">
-          <p class="cta-lead">
-            免费，采用 MIT 许可证，在 Windows 10/11 或 Linux 上按用户安装，无需管理员权限。
-          </p>
+    <section class="section wrap" id="about">
+      <div class="section-head">
+        <h2>用 Rust 打造，私人文件永不离开你的电脑。</h2>
+      </div>
+      <div class="about">
+          <p> 把 PNG 转成 WebP、剪短录屏或清除 PDF 的元数据，不应该意味着把文档上传到满是广告的网站，或翻找终端参数。 </p>
+          <p> FileWheel 以明确的参数数组直接调用本地引擎，因此含空格、引号或标点的文件名绝不会经过 shell。取消任务会干净地结束整个进程组；缺少某个引擎时只会停用它自己的扇区，不会妨碍启动。 </p>
+      </div>
+    </section>
 
-          <div class="cta-actions">
-            <a class="btn-solid" href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer">
-              下载 v0.1.0 ↗
-            </a>
-            <a class="text-link" href="https://github.com/danny19862025/FileWheel/blob/main/docs/WINDOWS.md" target="_blank" rel="noopener noreferrer">
-              Windows 指南
-            </a>
-            <a class="text-link" href="https://github.com/danny19862025/FileWheel/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">
-              Linux 指南
-            </a>
-          </div>
-
-          <div class="cli-line">
-            <code id="cli-cmd">nix run github:danny19862025/FileWheel</code>
-            <button type="button" class="copy-btn" id="copy-btn" aria-label="复制 Nix 运行命令">
-              <span class="copy-label" aria-live="polite">复制</span>
-            </button>
-          </div>
-        </div>
+    <section class="section wrap" id="help">
+      <div class="section-head"><h2>如果出了问题。</h2></div>
+      <div class="faq">
+        <details><summary>某个格式是灰色的</summary><p>缺少该格式所需的工具。在 FileWheel 中打开 <strong translate="no">Conversion engines</strong> 查看缺少哪一个，安装后重启 FileWheel。</p></details>
+        <details><summary>GNOME 上不显示悬浮目标</summary><p>Wayland 上的 GNOME 不支持这种窗口。请把文件拖到 FileWheel 主窗口。</p></details>
+        <details><summary>关闭窗口后它仍在运行</summary><p>在 Windows 上，FileWheel 会留在时钟旁的托盘中。右键点击图标，选择 <strong translate="no">Quit</strong>。</p></details>
+        <details><summary>如何卸载？</summary><p>在 Windows 上，依次打开“设置”“应用”“已安装的应用”，然后卸载 FileWheel。Linux 的 Flatpak 版请运行：</p><pre><code>flatpak uninstall --user io.github.danny19862025.FileWheel</code></pre></details>
+        <details><summary>其他问题</summary><p>请在 <a href="https://github.com/danny19862025/FileWheel/issues">GitHub issue</a> 中告诉我们你做了什么，以及完整的错误信息。</p></details>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer reveal-section">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <span class="brand-name">FileWheel</span>
-        <span class="footer-meta">Danny Rudd · MIT 许可证</span>
-      </div>
-
-      <nav class="footer-links" aria-label="页脚">
-        <a href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/danny19862025/FileWheel/releases" target="_blank" rel="noopener noreferrer">版本发布</a>
-        <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/WINDOWS.md" target="_blank" rel="noopener noreferrer">Windows</a>
-        <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">Linux</a>
-        <a href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">更多应用</a>
-        <a href="#top" class="back-top">顶部 ↑</a>
-      </nav>
-    </div>
+  <footer class="footer wrap">
+    <p><a href="https://github.com/danny19862025/FileWheel" translate="no">GitHub</a> <a href="https://github.com/danny19862025/FileWheel/releases">版本发布</a> <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/WINDOWS.md">Windows 指南</a> <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/INSTALL.md">Linux 指南</a> <a href="https://github.com/danny19862025">更多应用</a></p>
+    <p>Danny Rudd · MIT 许可证</p>
+    <p>分层视图改编自 InstaLanding.ai 的 <a href="https://instalanding.ai/components/agent-layer-stack">Agent Layer Stack</a>（MIT）。</p>
   </footer>
 
   <script type="application/json" id="js-text">{
+ "Copy": "复制",
  "Copied": "已复制",
  "Selected": "已选中",
- "Copy": "复制"
+ "From one drag to a *finished copy*.": "一次拖动，*副本即成*。",
+ "This is what happens when you drop a file. Follow the tour, or pick a layer.": "这就是你放下文件后发生的事。跟随演示，或选择一层。",
+ "Your file": "你的文件",
+ "Pick up *any file*.": "拿起*任意文件*。",
+ "Drag one file or many from your file manager. FileWheel knows ten kinds, from photos to subtitles.": "从文件管理器拖动一个或多个文件。FileWheel 支持十类文件，从照片到字幕。",
+ "Drop target": "拖放目标",
+ "Move to the *screen edge*.": "移到*屏幕边缘*。",
+ "A small target floats there, on top of your other windows. You can also drop files on the main window.": "那里有一个小目标，悬浮在其他窗口之上。你也可以把文件拖到主窗口。",
+ "The wheel": "转盘",
+ "Land on a *format*.": "选一个*格式*。",
+ "The wheel opens around your pointer and only offers what works for that file.": "转盘在指针周围展开，只显示适用于该文件的选项。",
+ "Local engine": "本地引擎",
+ "Your own PC does *the work*.": "由你的电脑*完成转换*。",
+ "Free tools on your computer convert the file. Nothing is uploaded, so it works offline too.": "电脑上的免费工具负责转换文件。不上传任何内容，所以离线也能用。",
+ "New copy": "新副本",
+ "The copy lands *next to it*.": "副本就在*原文件旁*。",
+ "The new file is saved beside the original, and the original stays as it was.": "新文件保存在原文件旁，原文件保持不变。",
+ "Play the tour": "播放演示",
+ "Pause the tour": "暂停演示"
 }</script>
   <script src="../i18n.js" defer></script>
   <script src="../script.js" defer></script>
+  <script src="../stack.js" defer></script>
+  <script src="../motion.js" defer></script>
 </body>
 </html>

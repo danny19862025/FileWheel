@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FileWheel — مبدل شعاعی و محلی فایل</title>
   <meta name="description" content="مبدل فایل شعاعی و بومی با Rust و GTK4 برای Linux و Windows، با کشیدن و رها کردن. آفلاین، متن‌باز و بدون هیچ ردیابی.">
-  <meta name="theme-color" content="#0A0A0A">
+  <meta name="theme-color" content="#090A0D">
   <link rel="icon" type="image/svg+xml" href="../assets/filewheel.svg">
   <link rel="canonical" href="https://danny19862025.github.io/FileWheel/fa/">
   <!-- hreflang -->
@@ -19,278 +19,235 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://danny19862025.github.io/FileWheel/zh/">
   <link rel="alternate" hreflang="x-default" href="https://danny19862025.github.io/FileWheel/">
   <!-- /hreflang -->
-  <script>
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('js-reveal');
-    }
-  </script>
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../lang.css">
+  <link rel="stylesheet" href="../stack.css">
+  <link rel="stylesheet" href="../motion.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">رفتن به محتوا</a>
-  <div class="top-sentinel" aria-hidden="true"></div>
 
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="صفحهٔ اصلی FileWheel">
-        <img src="../assets/filewheel.svg" alt="" width="24" height="24" class="brand-mark">
-        <span class="brand-name">FileWheel</span>
-      </a>
-
-      <nav class="site-nav" aria-label="منوی اصلی">
-        <a href="#features">امکانات</a>
-        <a href="#about">درباره</a>
-        <a href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="nav-accent" href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer">دانلود ↗</a>
-      </nav>
-
-      <!-- languages --><details class="lang" translate="no"><summary aria-label="Language: فارسی"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">فارسی</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa" aria-current="true">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details><!-- /languages -->
-
-      <button class="menu-toggle" type="button" aria-label="باز و بسته کردن منوی ناوبری" aria-expanded="false" aria-controls="mobile-nav">
-        <span></span>
-        <span></span>
-      </button>
+  <nav class="nav" aria-label="منوی اصلی">
+    <a class="brand" href="#top" aria-label="صفحهٔ اصلی FileWheel"><img src="../assets/filewheel.svg" alt="" width="34" height="34"><span translate="no">FileWheel</span></a>
+    <div class="nav-links">
+      <a href="#layers">روش کار</a>
+      <a href="#install">نصب</a>
+      <a href="#features">امکانات</a>
+      <a href="#help">رفع اشکال</a>
     </div>
-
-    <nav class="mobile-nav" id="mobile-nav" aria-label="ناوبری موبایل" hidden>
-      <div class="container mobile-nav-inner">
-        <a href="#features">امکانات</a>
-        <a href="#about">درباره</a>
-        <a href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="nav-accent" href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer">دانلود v0.1.0 ↗</a>
-      </div>
-    </nav>
-  </header>
+    <div class="nav-end">
+      <!-- languages --><details class="lang" translate="no"><summary aria-label="Language: فارسی"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">فارسی</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa" aria-current="true">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details><!-- /languages -->
+      <a href="https://github.com/danny19862025/FileWheel" class="btn btn-icon btn-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1L3.2 9.6l6.1-.8z"/></svg><span>در GitHub ستاره بدهید</span></a>
+      <a href="https://buymeacoffee.com/danny1986" class="btn btn-icon btn-coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2.5M13 3v2.5"/></svg><span>مرا به قهوه مهمان کنید</span></a>
+      <a href="#install" class="btn btn-nav"><span>نصب</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v11M7 12.5l5 5 5-5"/></svg></a>
+    </div>
+  </nav>
 
   <main id="main">
-    <section class="hero" id="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="meta-bar hero-fade" style="--hero-delay: 80ms">
-          <span>FILEWHEEL 0.1.0</span>
-          <span>RUST · GTK4 · LINUX &amp; WINDOWS</span>
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>فایل را رها کنید. <span>همین‌جا</span> تبدیل کنید.</h1>
+        <p class="lede">مبدل فایل شعاعی و بومی که در لبهٔ دسکتاپ شما جا گرفته است. فایل را از مدیر فایل روی هدف بکشید، به یکی از قاچ‌ها ببرید و رها کنید. نسخهٔ تازه درست کنار فایل اصلی ذخیره می‌شود.</p>
+        <div class="cta-row">
+          <a href="https://github.com/danny19862025/FileWheel/releases/latest/download/FileWheel-Setup-x86_64.exe" class="btn btn-primary" data-os="windows">دانلود برای Windows</a>
+          <a href="#linux" class="btn btn-ghost" data-os="linux">نصب روی Linux</a>
         </div>
+        <p class="hero-note">دکمهٔ Windows نصب‌کننده را دانلود می‌کند (فایل exe، ۳۲ مگابایت). در Linux چهار مرحلهٔ کوتاه دارد.</p>
+      </div>
+      <div class="scene">
+        <img class="scene-back" src="../assets/filewheel.png" width="820" height="912" alt="مبدل شعاعی تصویر FileWheel در حالت تیره با هشت قاچ قالب، فهرست فایل‌های در صف و یک تبدیل محلی کامل‌شده">
+        <img class="scene-front" src="../assets/filewheel-rounded-buttons.png" width="820" height="912" alt="چرخ Actions در FileWheel در حالت روشن، با قاچ Reveal که نارنجی شده است">
+      </div>
+    </header>
 
-        <h1 class="hero-title" id="hero-title" data-reveal-words>
-          فایل را رها کنید. <span class="text-accent">همین‌جا</span> تبدیل کنید.
-        </h1>
+    <dl class="specs">
+      <div><dt translate="no">Windows</dt><dd>Windows 10 (نسخهٔ 1809 به بعد) یا 11، ۶۴ بیتی</dd></div>
+      <div><dt translate="no">Linux</dt><dd>رایانهٔ ۶۴ بیتی Intel یا AMD با Flatpak</dd></div>
+      <div><dt>قیمت</dt><dd>رایگان و متن‌باز</dd></div>
+      <div><dt>حریم خصوصی</dt><dd>فایل‌های شما هرگز آپلود نمی‌شوند</dd></div>
+    </dl>
 
-        <div class="hero-footer hero-fade" style="--hero-delay: 480ms">
-          <p class="hero-lead">
-            مبدل فایل شعاعی و بومی که در لبهٔ دسکتاپ شما جا گرفته است. فایل را از مدیر فایل روی هدف بکشید، به یکی از قاچ‌ها ببرید و رها کنید. نسخهٔ تازه درست کنار فایل اصلی ذخیره می‌شود.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn-solid" href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer">
-              دانلود v0.1.0 ↗
-            </a>
-            <a class="text-link" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">
-              کد منبع در GitHub
-            </a>
-          </div>
+    <section class="sf" id="layers" aria-label="پنج لایه، از فایل شما تا نسخهٔ تبدیل‌شده">
+      <div class="panel">
+        <div class="slot"></div>
+        <div class="list">
+          <span class="rail" aria-hidden="true"></span>
+          <span class="fill" aria-hidden="true"></span>
+          <span class="cap" aria-hidden="true"></span>
+          <ol></ol>
         </div>
-
-        <figure class="hero-figure">
-          <div class="media-frame reveal-wipe" data-wipe>
-            <img
-              src="../assets/filewheel.png"
-              alt="مبدل شعاعی تصویر FileWheel در حالت تیره با هشت قاچ قالب، فهرست فایل‌های در صف و یک تبدیل محلی کامل‌شده"
-              width="796"
-              height="896"
-              loading="eager"
-              decoding="async"
-            >
-            <span class="wipe-curtain" aria-hidden="true"></span>
-          </div>
-          <figcaption class="media-caption">
-            <span>حلقهٔ Convert · حالت تیره</span>
-            <span class="mono">Shift Convert / Ctrl Tools / Alt Actions</span>
-          </figcaption>
-        </figure>
+      </div>
+      <div class="stage-wrap">
+        <div class="stage">
+          <svg class="grain" aria-hidden="true">
+            <filter id="grain" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+              <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.7 0"/>
+            </filter>
+            <rect width="100%" height="100%" filter="url(#grain)"/>
+          </svg>
+          <div class="glow" aria-hidden="true"></div>
+          <canvas role="img" aria-label="نمای بازشدهٔ پنج لایه: فایل شما، هدف رها کردن، چرخ، موتور محلی، نسخهٔ جدید"></canvas>
+        </div>
+      </div>
+      <div class="bars">
+        <div class="bars-row"><ol></ol></div>
+        <div class="now" aria-hidden="true"><span class="n mono"></span><span class="t"></span></div>
       </div>
     </section>
 
-    <section class="section reveal-section" id="features" aria-labelledby="features-title">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-index mono">امکانات</span>
-          <h2 class="section-title" id="features-title">
-            یک کشیدن، از مدیر فایل تا خروجی آماده.
-          </h2>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature-cell stagger-card">
-            <span class="cell-num mono">01</span>
-            <h3>هدف شناور در لبه</h3>
-            <p>
-              یک یا چند فایل را از Dolphin، Nautilus یا File Explorer به لبهٔ صفحه بکشید. فقط کارهای ممکن برای همان نوع فایل دور نشانگر باز می‌شوند.
-            </p>
-          </article>
-
-          <article class="feature-cell stagger-card">
-            <span class="cell-num mono">02</span>
-            <h3>سه حلقه، یک حرکت</h3>
-            <p>
-              هنگام کشیدن <kbd>Shift</kbd>، <kbd>Ctrl</kbd> یا <kbd>Alt</kbd> را بزنید تا بین Convert، Tools و Actions جابه‌جا شوید. بدون هیچ پنجره‌ای اندازه را تغییر دهید، فشرده کنید، فراداده را پاک کنید یا مسیر را کپی کنید.
-            </p>
-          </article>
-
-          <article class="feature-cell stagger-card">
-            <span class="cell-num mono">03</span>
-            <h3>ده خانوادهٔ فایل</h3>
-            <p>
-              تصویر، صدا، ویدیو، GIF، PDF، سند، اسلاید، صفحه‌گسترده، زیرنویس و بایگانی. با تکیه بر ImageMagick، FFmpeg، LibreOffice، Poppler و libarchive روی دستگاه خودتان.
-            </p>
-          </article>
-
-          <article class="feature-cell stagger-card">
-            <span class="cell-num mono">04</span>
-            <h3>آفلاین و بی‌خطر برای فایل اصلی</h3>
-            <p>
-              کار در یک پوشهٔ موقت خصوصی انجام می‌شود و نتیجه با پسوند <code>_2</code> کنار فایل اصلی می‌نشیند تا نامی تکراری نشود. چیزی آپلود نمی‌شود و هیچ فایل اصلی بازنویسی نمی‌شود.
-            </p>
-          </article>
-
-          <article class="feature-cell stagger-card">
-            <span class="cell-num mono">05</span>
-            <h3>بومی در Linux و Windows</h3>
-            <p>
-              یک برنامهٔ Rust و GTK4 برای هر دو دسکتاپ: <code>gtk4-layer-shell</code> روی Wayland در Linux و پنجره‌های ابزار بومی Win32 که همیشه رو می‌مانند در Windows، بدون نیاز به دسترسی مدیر.
-            </p>
-          </article>
-
-          <article class="feature-cell stagger-card">
-            <span class="cell-num mono">06</span>
-            <h3>آرام به‌طور پیش‌فرض</h3>
-            <p>
-              درخشش رنگی اختیاری، صدای ملایم هنگام عبور نشانگر هماهنگ با بلندی صدای سیستم، و پیروی خودکار از پوستهٔ روشن یا تیره. اگر نخواهید دیده شود، در سینی سیستم اجرا می‌شود.
-            </p>
-          </article>
-        </div>
+    <section class="section wrap" id="install">
+      <div class="section-head">
+        <h2>در چهار مرحله نصب کنید.</h2>
+        <p class="lede">سیستم خود را انتخاب کنید. FileWheel فقط برای حساب شما نصب می‌شود.</p>
       </div>
-    </section>
+      <div class="guide">
+        <fieldset class="os-pick">
+          <legend class="sr">سیستم شما</legend>
+          <label><input type="radio" name="os" id="os-windows" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.6l7.3-1v6.9H3.5zM12.6 4.3l7.9-1.1v8.3h-7.9zM3.5 13.1h7.3V20l-7.3-1zM12.6 13.1h7.9v8.2l-7.9-1.1z"/></svg><span><b translate="no">Windows</b><small>نصب‌کننده (فایل exe)</small></span></label>
+          <label><input type="radio" name="os" id="os-linux"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5h17v14h-17zM7 9.5l3 2.5-3 2.5M12 15h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b translate="no">Linux</b><small>Flatpak، بدون کامپایل</small></span></label>
+        </fieldset>
 
-    <section class="section reveal-section" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-index mono">درباره</span>
-          <h2 class="section-title about-statement" id="about-title">
-            ساخته‌شده با Rust تا فایل‌های خصوصی هرگز از دستگاه شما بیرون نروند.
-          </h2>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-copy">
-            <p>
-              تبدیل PNG به WebP، کوتاه کردن ضبط صفحه یا پاک کردن فرادادهٔ PDF نباید به معنای آپلود سند در سایتی پر از تبلیغ یا گشتن میان گزینه‌های ترمینال باشد.
-            </p>
-            <p>
-              FileWheel موتورهای محلی را مستقیم و با آرگومان‌های جدا از هم اجرا می‌کند، پس نام فایل‌های دارای فاصله، نقل‌قول یا نشانه هرگز به شل نمی‌رسد. لغو یک کار، همهٔ پردازه‌های گروه آن را تمیز می‌بندد و نبود یک موتور فقط قاچ خودش را غیرفعال می‌کند، بدون آنکه جلوی اجرا را بگیرد.
-            </p>
-
-            <dl class="ledger">
-              <div class="ledger-row stagger-card">
-                <dt>فناوری</dt>
-                <dd>Rust (Edition 2024) + GTK4</dd>
-              </div>
-              <div class="ledger-row stagger-card">
-                <dt>ایمنی</dt>
-                <dd>بدون اجرای شل · لغو کل گروه پردازه</dd>
-              </div>
-              <div class="ledger-row stagger-card">
-                <dt>بسته‌بندی</dt>
-                <dd>نصب‌کننده و ZIP برای Windows · Flatpak · Nix · کد منبع</dd>
-              </div>
-              <div class="ledger-row stagger-card">
-                <dt>مجوز</dt>
-                <dd>MIT · ساختهٔ Danny Rudd</dd>
-              </div>
-            </dl>
-          </div>
-
-          <figure class="about-figure">
-            <div class="media-frame reveal-wipe" data-wipe>
-              <img
-                src="../assets/filewheel-rounded-buttons.png"
-                alt="چرخ Actions در FileWheel در حالت روشن، با قاچ Reveal که نارنجی شده است"
-                width="796"
-                height="896"
-                loading="lazy"
-                decoding="async"
-              >
-              <span class="wipe-curtain" aria-hidden="true"></span>
+        <div class="parts">
+          <section class="part" id="windows">
+            <h3>نصب روی Windows</h3>
+            <ol>
+              <li value="1"><h4>نصب‌کننده را دانلود کنید</h4><p>حجم فایل ۳۲ مگابایت است و در پوشهٔ Downloads ذخیره می‌شود.</p>
+                <a href="https://github.com/danny19862025/FileWheel/releases/latest/download/FileWheel-Setup-x86_64.exe" class="btn btn-primary btn-file" translate="no">FileWheel-Setup-x86_64.exe</a></li>
+              <li value="2"><h4>روی آن دوبار کلیک کنید</h4><p>شاید Windows هشداری آبی نشان دهد، چون نصب‌کننده امضای دیجیتال ندارد. روی <strong translate="no">More info</strong> و سپس <strong translate="no">Run anyway</strong> کلیک کنید.</p>
+                <figure class="mock">
+                  <div class="mock-screen" role="img" aria-label="Windows warning with More info clicked and the Run anyway button highlighted" translate="no">
+                    <p class="mock-title">Windows protected your PC</p>
+                    <p>App: FileWheel-Setup-x86_64.exe<br>Publisher: Unknown publisher</p>
+                    <p class="mock-buttons"><span class="on">Run anyway</span><span>Don't run</span></p>
+                  </div>
+                  <figcaption>این طرح است، نه عکس صفحه. پس از کلیک روی More info چنین چیزی می‌بینید.</figcaption>
+                </figure></li>
+              <li value="3"><h4>مراحل را دنبال کنید، سپس FileWheel را باز کنید</h4><p>رمز مدیر نمی‌خواهد. در پایان <strong translate="no">FileWheel</strong> را از منوی Start باز کنید.</p></li>
+              <li value="4"><h4>مبدل‌های لازم را اضافه کنید</h4><p>FileWheel با ابزارهای رایگان تبدیل می‌کند. <strong translate="no">PowerShell</strong> را باز کنید، خط‌های دلخواه را بچسبانید و FileWheel را دوباره اجرا کنید.</p>
+                <pre><code>winget install -e --id ImageMagick.ImageMagick
+winget install -e --id Gyan.FFmpeg
+winget install -e --id TheDocumentFoundation.LibreOffice
+winget install -e --id oschwartz10612.Poppler
+winget install -e --id Python.Python.3.13
+winget install -e --id QPDF.QPDF</code></pre>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th scope="col">ابزار</th><th scope="col">کاربرد</th></tr></thead>
+                    <tbody>
+                    <tr><td translate="no">ImageMagick</td><td>تصویر</td></tr>
+                    <tr><td translate="no">FFmpeg</td><td>صدا، ویدیو، GIF و زیرنویس</td></tr>
+                    <tr><td translate="no">LibreOffice</td><td>سند، اسلاید و صفحه‌گسترده</td></tr>
+                    <tr><td translate="no">Poppler</td><td>تبدیل PDF به تصویر یا متن</td></tr>
+                    <tr><td translate="no">Python 3</td><td>فایل‌های EPUB و gzip</td></tr>
+                    <tr><td translate="no">QPDF</td><td>پاک کردن فرادادهٔ PDF</td></tr>
+                    </tbody>
+                  </table>
+                </div></li>
+            </ol>
+            <div class="faq">
+              <details><summary>استفاده بدون نصب</summary><p><a href="https://github.com/danny19862025/FileWheel/releases/latest/download/FileWheel-windows-x86_64.zip">نسخهٔ قابل‌حمل ZIP</a> را دانلود کنید (۴۵ مگابایت)، هر جا خواستید باز کنید و <code>FileWheel.exe</code> را اجرا کنید.</p></details>
+              <details><summary>اول فایل دانلودشده را بررسی کنید</summary><p>این را در PowerShell اجرا کنید و نتیجه را با <a href="https://github.com/danny19862025/FileWheel/releases/latest/download/FileWheel-windows-SHA256SUMS.txt">چک‌سام‌های منتشرشده</a> مقایسه کنید.</p><pre><code>Get-FileHash ~\Downloads\FileWheel-Setup-x86_64.exe -Algorithm SHA256</code></pre></details>
             </div>
-            <figcaption class="media-caption">
-              <span>حلقهٔ Actions · حالت روشن</span>
-              <span class="mono">Copy Path / Reveal / Open / Preview / Trash</span>
-            </figcaption>
-          </figure>
+          </section>
+
+          <section class="part" id="linux">
+            <h3>نصب روی Linux</h3>
+            <p class="part-note">این یک نسخهٔ آزمایشی از GitHub است و هنوز در Flathub نیست.</p>
+            <ol>
+              <li value="1"><h4>Flatpak را آماده کنید</h4><p>اگر سیستم شما Flatpak ندارد، <a href="https://flatpak.org/setup/">آن را برای توزیع خود راه بیندازید</a>. سپس این را در ترمینال بچسبانید:</p>
+                <pre><code>flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+flatpak install --user flathub org.gnome.Platform//51</code></pre></li>
+              <li value="2"><h4>FileWheel را دانلود کنید</h4><p>حجم فایل ۱۸۹ مگابایت است، چون مبدل‌ها داخل آن هستند. آن را در پوشهٔ Downloads ذخیره کنید.</p>
+                <a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-1/FileWheel-full-test-x86_64.flatpak" class="btn btn-primary btn-file" translate="no">FileWheel-full-test-x86_64.flatpak</a></li>
+              <li value="3"><h4>فایل را نصب کنید</h4>
+                <pre><code>flatpak install --user ~/Downloads/FileWheel-full-test-x86_64.flatpak</code></pre></li>
+              <li value="4"><h4>FileWheel را باز کنید</h4><p>آن را از منوی برنامه‌ها باز کنید یا این را اجرا کنید:</p>
+                <pre><code>flatpak run --user --branch=full-test io.github.danny19862025.FileWheel</code></pre></li>
+            </ol>
+            <div class="faq">
+              <details><summary>اول فایل دانلودشده را بررسی کنید</summary><p><a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-1/FileWheel-full-test-x86_64.flatpak.sha256">فایل چک‌سام</a> را هم در Downloads ذخیره کنید. نتیجه باید <code>OK</code> باشد:</p><pre><code>cd ~/Downloads
+sha256sum -c FileWheel-full-test-x86_64.flatpak.sha256</code></pre></details>
+              <details><summary>ساخت از کد منبع</summary><p>اول پیش‌نیازها را نصب کنید. این دستور برای Arch، CachyOS و Manjaro است. برای Ubuntu، Debian، Fedora، Gentoo و بقیه از <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/INSTALL.md">راهنمای کامل Linux</a> استفاده کنید.</p><pre><code>sudo pacman -Syu --needed base-devel git rust gtk4 gtk4-layer-shell \
+  desktop-file-utils xdg-utils imagemagick ffmpeg libreoffice-fresh \
+  poppler libarchive python coreutils qpdf ttf-dejavu</code></pre><p>سپس بدون <code>sudo</code> بسازید و نصب کنید:</p><pre><code>git clone https://github.com/danny19862025/FileWheel.git
+cd FileWheel
+bash install.sh</code></pre></details>
+              <details><summary>اجرا با Nix</summary><p>باید flakes فعال باشد، همان‌طور که <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/NIXOS.md">راهنمای Nix</a> توضیح می‌دهد.</p><pre><code>nix run github:danny19862025/FileWheel</code></pre></details>
+            </div>
+          </section>
         </div>
       </div>
     </section>
 
-    <section class="section section-cta reveal-section" id="download" aria-labelledby="cta-title">
-      <div class="container cta-grid">
-        <div>
-          <span class="section-index mono">دریافت FileWheel</span>
-          <h2 class="cta-title" id="cta-title">
-            آماده، همین که <span class="text-accent">بکشید.</span>
-          </h2>
-        </div>
+    <section class="section wrap" id="features">
+      <div class="section-head">
+        <h2>یک کشیدن، از مدیر فایل تا خروجی آماده.</h2>
+      </div>
+      <div class="features">
+        <article><h3>هدف شناور در لبه</h3> <p> یک یا چند فایل را از Dolphin، Nautilus یا File Explorer به لبهٔ صفحه بکشید. فقط کارهای ممکن برای همان نوع فایل دور نشانگر باز می‌شوند. </p></article>
+        <article><h3>سه حلقه، یک حرکت</h3> <p> هنگام کشیدن <kbd>Shift</kbd>، <kbd>Ctrl</kbd> یا <kbd>Alt</kbd> را بزنید تا بین Convert، Tools و Actions جابه‌جا شوید. بدون هیچ پنجره‌ای اندازه را تغییر دهید، فشرده کنید، فراداده را پاک کنید یا مسیر را کپی کنید. </p></article>
+        <article><h3>ده خانوادهٔ فایل</h3> <p> تصویر، صدا، ویدیو، GIF، PDF، سند، اسلاید، صفحه‌گسترده، زیرنویس و بایگانی. با تکیه بر ImageMagick، FFmpeg، LibreOffice، Poppler و libarchive روی دستگاه خودتان. </p></article>
+        <article><h3>آفلاین و بی‌خطر برای فایل اصلی</h3> <p> کار در یک پوشهٔ موقت خصوصی انجام می‌شود و نتیجه با پسوند <code>_2</code> کنار فایل اصلی می‌نشیند تا نامی تکراری نشود. چیزی آپلود نمی‌شود و هیچ فایل اصلی بازنویسی نمی‌شود. </p></article>
+        <article><h3>بومی در Linux و Windows</h3> <p> یک برنامهٔ Rust و GTK4 برای هر دو دسکتاپ: <code>gtk4-layer-shell</code> روی Wayland در Linux و پنجره‌های ابزار بومی Win32 که همیشه رو می‌مانند در Windows، بدون نیاز به دسترسی مدیر. </p></article>
+        <article><h3>آرام به‌طور پیش‌فرض</h3> <p> درخشش رنگی اختیاری، صدای ملایم هنگام عبور نشانگر هماهنگ با بلندی صدای سیستم، و پیروی خودکار از پوستهٔ روشن یا تیره. اگر نخواهید دیده شود، در سینی سیستم اجرا می‌شود. </p></article>
+      </div>
+    </section>
 
-        <div class="cta-body">
-          <p class="cta-lead">
-            رایگان، با مجوز MIT، و نصب برای هر کاربر بدون دسترسی مدیر روی Windows 10/11 یا Linux.
-          </p>
+    <section class="section wrap" id="about">
+      <div class="section-head">
+        <h2>ساخته‌شده با Rust تا فایل‌های خصوصی هرگز از دستگاه شما بیرون نروند.</h2>
+      </div>
+      <div class="about">
+          <p> تبدیل PNG به WebP، کوتاه کردن ضبط صفحه یا پاک کردن فرادادهٔ PDF نباید به معنای آپلود سند در سایتی پر از تبلیغ یا گشتن میان گزینه‌های ترمینال باشد. </p>
+          <p> FileWheel موتورهای محلی را مستقیم و با آرگومان‌های جدا از هم اجرا می‌کند، پس نام فایل‌های دارای فاصله، نقل‌قول یا نشانه هرگز به شل نمی‌رسد. لغو یک کار، همهٔ پردازه‌های گروه آن را تمیز می‌بندد و نبود یک موتور فقط قاچ خودش را غیرفعال می‌کند، بدون آنکه جلوی اجرا را بگیرد. </p>
+      </div>
+    </section>
 
-          <div class="cta-actions">
-            <a class="btn-solid" href="https://github.com/danny19862025/FileWheel/releases/latest" target="_blank" rel="noopener noreferrer">
-              دانلود v0.1.0 ↗
-            </a>
-            <a class="text-link" href="https://github.com/danny19862025/FileWheel/blob/main/docs/WINDOWS.md" target="_blank" rel="noopener noreferrer">
-              راهنمای Windows
-            </a>
-            <a class="text-link" href="https://github.com/danny19862025/FileWheel/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">
-              راهنمای Linux
-            </a>
-          </div>
-
-          <div class="cli-line">
-            <code id="cli-cmd">nix run github:danny19862025/FileWheel</code>
-            <button type="button" class="copy-btn" id="copy-btn" aria-label="کپی دستور اجرای Nix">
-              <span class="copy-label" aria-live="polite">کپی</span>
-            </button>
-          </div>
-        </div>
+    <section class="section wrap" id="help">
+      <div class="section-head"><h2>اگر مشکلی پیش آمد.</h2></div>
+      <div class="faq">
+        <details><summary>یک قالب خاکستری است</summary><p>ابزار آن قالب نصب نیست. <strong translate="no">Conversion engines</strong> را در FileWheel باز کنید تا ببینید کدام است. نصبش کنید و FileWheel را دوباره اجرا کنید.</p></details>
+        <details><summary>هدف شناور در GNOME دیده نمی‌شود</summary><p>GNOME روی Wayland از این نوع پنجره پشتیبانی نمی‌کند. فایل‌ها را روی پنجرهٔ اصلی FileWheel رها کنید.</p></details>
+        <details><summary>پس از بستن پنجره هنوز اجرا می‌شود</summary><p>در Windows، برنامهٔ FileWheel در سینی سیستم کنار ساعت می‌ماند. روی نماد آن راست‌کلیک کنید و <strong translate="no">Quit</strong> را بزنید.</p></details>
+        <details><summary>چطور حذفش کنم؟</summary><p>در Windows به تنظیمات، سپس برنامه‌ها، سپس برنامه‌های نصب‌شده بروید و FileWheel را حذف کنید. برای Flatpak در Linux این را اجرا کنید:</p><pre><code>flatpak uninstall --user io.github.danny19862025.FileWheel</code></pre></details>
+        <details><summary>مشکل دیگر</summary><p>در یک <a href="https://github.com/danny19862025/FileWheel/issues">گزارش GitHub</a> بنویسید چه کردید و متن دقیق خطا چه بود.</p></details>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer reveal-section">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <span class="brand-name">FileWheel</span>
-        <span class="footer-meta">Danny Rudd · مجوز MIT</span>
-      </div>
-
-      <nav class="footer-links" aria-label="پانویس">
-        <a href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/danny19862025/FileWheel/releases" target="_blank" rel="noopener noreferrer">نسخه‌ها</a>
-        <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/WINDOWS.md" target="_blank" rel="noopener noreferrer">Windows</a>
-        <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">Linux</a>
-        <a href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">برنامه‌های دیگر</a>
-        <a href="#top" class="back-top">بالا ↑</a>
-      </nav>
-    </div>
+  <footer class="footer wrap">
+    <p><a href="https://github.com/danny19862025/FileWheel" translate="no">GitHub</a> <a href="https://github.com/danny19862025/FileWheel/releases">نسخه‌ها</a> <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/WINDOWS.md">راهنمای Windows</a> <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/INSTALL.md">راهنمای Linux</a> <a href="https://github.com/danny19862025">برنامه‌های دیگر</a></p>
+    <p>Danny Rudd · مجوز MIT</p>
+    <p>نمای لایه‌ای از <a href="https://instalanding.ai/components/agent-layer-stack">Agent Layer Stack</a> ساختهٔ InstaLanding.ai اقتباس شده است (MIT).</p>
   </footer>
 
   <script type="application/json" id="js-text">{
+ "Copy": "کپی",
  "Copied": "کپی شد",
  "Selected": "انتخاب شد",
- "Copy": "کپی"
+ "From one drag to a *finished copy*.": "از یک کشیدن تا *نسخهٔ آماده*.",
+ "This is what happens when you drop a file. Follow the tour, or pick a layer.": "وقتی فایلی را رها می‌کنید این اتفاق می‌افتد. تور را ببینید یا یک لایه را انتخاب کنید.",
+ "Your file": "فایل شما",
+ "Pick up *any file*.": "*هر فایلی* را بردارید.",
+ "Drag one file or many from your file manager. FileWheel knows ten kinds, from photos to subtitles.": "یک یا چند فایل را از مدیر فایل بکشید. FileWheel ده نوع فایل را می‌شناسد، از عکس تا زیرنویس.",
+ "Drop target": "هدف رها کردن",
+ "Move to the *screen edge*.": "به *لبهٔ صفحه* بروید.",
+ "A small target floats there, on top of your other windows. You can also drop files on the main window.": "هدف کوچکی آنجا روی پنجره‌های دیگر شناور است. می‌توانید فایل را روی پنجرهٔ اصلی هم رها کنید.",
+ "The wheel": "چرخ",
+ "Land on a *format*.": "یک *قالب* را انتخاب کنید.",
+ "The wheel opens around your pointer and only offers what works for that file.": "چرخ دور نشانگر باز می‌شود و فقط کارهای ممکن برای آن فایل را نشان می‌دهد.",
+ "Local engine": "موتور محلی",
+ "Your own PC does *the work*.": "رایانهٔ شما *کار را انجام می‌دهد*.",
+ "Free tools on your computer convert the file. Nothing is uploaded, so it works offline too.": "ابزارهای رایگان روی رایانهٔ خودتان فایل را تبدیل می‌کنند. چیزی آپلود نمی‌شود، پس آفلاین هم کار می‌کند.",
+ "New copy": "نسخهٔ جدید",
+ "The copy lands *next to it*.": "نسخهٔ جدید *کنار آن* می‌نشیند.",
+ "The new file is saved beside the original, and the original stays as it was.": "فایل جدید کنار فایل اصلی ذخیره می‌شود و فایل اصلی دست‌نخورده می‌ماند.",
+ "Play the tour": "پخش تور",
+ "Pause the tour": "توقف تور"
 }</script>
   <script src="../i18n.js" defer></script>
   <script src="../script.js" defer></script>
+  <script src="../stack.js" defer></script>
+  <script src="../motion.js" defer></script>
 </body>
 </html>

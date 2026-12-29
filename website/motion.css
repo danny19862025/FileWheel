@@ -1,0 +1,46 @@
+@media (prefers-reduced-motion: no-preference) {
+  /* The bar drops in as a capsule holding the brand and the button, then stretches to full width. */
+  .nav { --half: 200px; --travel: max(0px, 50cqw - var(--half)); animation: nav-drop 600ms var(--ease) backwards; }
+  .nav::before { animation: nav-stretch 900ms var(--ease) 700ms backwards; }
+  .brand { animation: nav-from-center 900ms var(--ease) 700ms backwards; }
+  .btn-nav { --side: -1; animation: nav-from-center 900ms var(--ease) 700ms backwards; }
+  .nav-links a, .lang, .btn-icon { animation: nav-fade 600ms ease-out 900ms backwards; }
+  .nav-links :nth-child(2) { animation-delay: 980ms; }
+  .nav-links :nth-child(3) { animation-delay: 1060ms; }
+  .nav-links :nth-child(4) { animation-delay: 1140ms; }
+  [dir="rtl"] .brand { --side: -1; }
+  [dir="rtl"] .btn-nav { --side: 1; }
+  .hero-copy > * { animation: rise 760ms var(--ease) backwards; }
+  .hero-copy > :nth-child(2) { animation-delay: 70ms; }
+  .hero-copy > :nth-child(3) { animation-delay: 140ms; }
+  .hero-copy > :nth-child(4) { animation-delay: 210ms; }
+  .hero-copy > :nth-child(5) { animation-delay: 280ms; }
+  .scene-back { animation: settle 1000ms var(--ease) 120ms backwards; }
+  .scene-front { animation: settle 1000ms var(--ease) 420ms backwards; }
+}
+@keyframes nav-drop { from { opacity: 0; transform: translateY(-40px) scale(0.8); } }
+@keyframes nav-stretch { from { inset-inline: max(0px, 50% - var(--half) - var(--pad)); } }
+@keyframes nav-from-center { from { transform: translateX(calc(var(--travel) * var(--side, 1))); } }
+@keyframes nav-fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes settle { from { opacity: 0; transform: translateY(48px) rotateY(-24deg) rotateX(12deg); } }
+
+@media screen {
+  main { overflow-x: clip; }
+  .word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+  .word-mask > span { display: inline-block; }
+  .reveal-words .word-mask > span { transform: translateY(115%); transition: transform 800ms var(--ease) calc(var(--i) * 55ms); }
+  .reveal-words.in .word-mask > span { transform: none; }
+
+  .reveal-up { opacity: 0; transform: translateY(24px); transition: opacity 640ms var(--ease) 120ms, transform 760ms var(--ease) 120ms; }
+  .reveal-up.in { opacity: 1; transform: none; }
+
+  .reveal-step > * { opacity: 0; transform: translateY(22px); transition: opacity 600ms var(--ease) 100ms, transform 700ms var(--ease) 100ms; }
+  .part > ol > .reveal-step::before { opacity: 0; transform: scale(0.6); transition: opacity 420ms var(--ease), transform 620ms var(--ease), background-color 200ms var(--ease); }
+  .reveal-step.in > * { opacity: 1; transform: none; }
+  .part > ol > .reveal-step.in::before { opacity: 1; transform: none; }
+
+  .reveal-group > * { opacity: 0; transform: translateY(18px); transition: opacity 560ms var(--ease) calc(var(--i) * 90ms), transform 680ms var(--ease) calc(var(--i) * 90ms); }
+  .reveal-group.in > * { opacity: 1; transform: none; }
+
+}
