@@ -14,7 +14,7 @@ See [Installation](#installation) for step-by-step instructions for Windows and 
 
 FileWheel opens with a 1.8-second logo reveal and warm light rings, followed by a typewriter animation of the header name. Click the intro or press Escape to skip. Desktop settings that disable GTK animations skip both effects. The Ribeye font and its OFL license are bundled in `data/fonts` and embedded in the binary.
 
-Choose **About** in the header for the logo, version, **Created by Danny Rudd**, GitHub profile and project links, and release controls. **Check for updates** requests the latest stable GitHub release only when clicked (requires `curl`); **Releases** opens the download page. Close with **×**, **Close**, or Escape. The version comes from Cargo package metadata.
+Choose **About** in the header for the logo, version, **Created by Danny Rudd**, GitHub profile, **Website** and **Star on GitHub** links, and release controls. **Check for updates** requests the latest stable GitHub release only when clicked (requires `curl`); **Releases** opens the download page. Close with **×**, **Close**, or Escape. The version comes from Cargo package metadata.
 
 Choose **Appearance** to switch between **Dark**, **Light**, and **Follow system**. Pick one of eight accent colors, use the native color picker, or enter a `#RRGGBB` color. The window, wheel and floating target update immediately, with contrasting text chosen for your accent. **Restore defaults** returns to dark/orange.
 

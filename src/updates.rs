@@ -1,5 +1,6 @@
 use gtk::prelude::*;
 const REPOSITORY: &str = "https://github.com/danny19862025/FileWheel";
+const WEBSITE: &str = "https://danny19862025.github.io/FileWheel/";
 
 fn version(value: &str) -> Result<[u64; 3], String> {
     let parts = value
@@ -29,10 +30,10 @@ fn release_summary(json: &str, current: &str) -> Result<String, String> {
 }
 
 pub fn add_controls(body: &gtk::Box) {
-    body.append(&gtk::LinkButton::with_label(
-        REPOSITORY,
-        "FileWheel on GitHub ↗",
-    ));
+    let links = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+    links.append(&gtk::LinkButton::with_label(WEBSITE, "Website ↗"));
+    links.append(&gtk::LinkButton::with_label(REPOSITORY, "Star on GitHub ↗"));
+    body.append(&links);
     let row = gtk::Box::new(gtk::Orientation::Horizontal, 10);
     let check = gtk::Button::with_label("Check for updates");
     check.set_widget_name("check-app-updates");
