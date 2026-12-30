@@ -171,14 +171,14 @@ winget install -e --id QPDF.QPDF</code></pre>
                 <pre><code>flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 flatpak install --user flathub org.gnome.Platform//51</code></pre></li>
               <li value="2"><h4>Téléchargez FileWheel</h4><p>Le fichier pèse 189 Mo, car il contient déjà les convertisseurs. Enregistrez-le dans votre dossier Téléchargements.</p>
-                <a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-1/FileWheel-full-test-x86_64.flatpak" class="btn btn-primary btn-file" translate="no">FileWheel-full-test-x86_64.flatpak</a></li>
+                <a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-2/FileWheel-full-test-x86_64.flatpak" class="btn btn-primary btn-file" translate="no">FileWheel-full-test-x86_64.flatpak</a></li>
               <li value="3"><h4>Installez le fichier</h4>
                 <pre><code>flatpak install --user ~/Downloads/FileWheel-full-test-x86_64.flatpak</code></pre></li>
               <li value="4"><h4>Ouvrez FileWheel</h4><p>Lancez-le depuis le menu des applications, ou avec :</p>
                 <pre><code>flatpak run --user --branch=full-test io.github.danny19862025.FileWheel</code></pre></li>
             </ol>
             <div class="faq">
-              <details><summary>Vérifier d’abord le téléchargement</summary><p>Enregistrez aussi le <a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-1/FileWheel-full-test-x86_64.flatpak.sha256">fichier de contrôle</a> dans Téléchargements. Ceci doit afficher <code>OK</code> :</p><pre><code>cd ~/Downloads
+              <details><summary>Vérifier d’abord le téléchargement</summary><p>Enregistrez aussi le <a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-2/FileWheel-full-test-x86_64.flatpak.sha256">fichier de contrôle</a> dans Téléchargements. Ceci doit afficher <code>OK</code> :</p><pre><code>cd ~/Downloads
 sha256sum -c FileWheel-full-test-x86_64.flatpak.sha256</code></pre></details>
               <details><summary>Le compiler depuis les sources</summary><p>Installez d’abord le nécessaire. Ceci vaut pour Arch, CachyOS et Manjaro. Pour Ubuntu, Debian, Fedora, Gentoo et les autres, suivez le <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/INSTALL.md">guide Linux complet</a>.</p><pre><code>sudo pacman -Syu --needed base-devel git rust gtk4 gtk4-layer-shell \
   desktop-file-utils xdg-utils imagemagick ffmpeg libreoffice-fresh \

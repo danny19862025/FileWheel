@@ -168,14 +168,14 @@ winget install -e --id QPDF.QPDF</code></pre>
                 <pre><code>flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 flatpak install --user flathub org.gnome.Platform//51</code></pre></li>
               <li value="2"><h4>FileWheel را دانلود کنید</h4><p>حجم فایل ۱۸۹ مگابایت است، چون مبدل‌ها داخل آن هستند. آن را در پوشهٔ Downloads ذخیره کنید.</p>
-                <a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-1/FileWheel-full-test-x86_64.flatpak" class="btn btn-primary btn-file" translate="no">FileWheel-full-test-x86_64.flatpak</a></li>
+                <a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-2/FileWheel-full-test-x86_64.flatpak" class="btn btn-primary btn-file" translate="no">FileWheel-full-test-x86_64.flatpak</a></li>
               <li value="3"><h4>فایل را نصب کنید</h4>
                 <pre><code>flatpak install --user ~/Downloads/FileWheel-full-test-x86_64.flatpak</code></pre></li>
               <li value="4"><h4>FileWheel را باز کنید</h4><p>آن را از منوی برنامه‌ها باز کنید یا این را اجرا کنید:</p>
                 <pre><code>flatpak run --user --branch=full-test io.github.danny19862025.FileWheel</code></pre></li>
             </ol>
             <div class="faq">
-              <details><summary>اول فایل دانلودشده را بررسی کنید</summary><p><a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-1/FileWheel-full-test-x86_64.flatpak.sha256">فایل چک‌سام</a> را هم در Downloads ذخیره کنید. نتیجه باید <code>OK</code> باشد:</p><pre><code>cd ~/Downloads
+              <details><summary>اول فایل دانلودشده را بررسی کنید</summary><p><a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-2/FileWheel-full-test-x86_64.flatpak.sha256">فایل چک‌سام</a> را هم در Downloads ذخیره کنید. نتیجه باید <code>OK</code> باشد:</p><pre><code>cd ~/Downloads
 sha256sum -c FileWheel-full-test-x86_64.flatpak.sha256</code></pre></details>
               <details><summary>ساخت از کد منبع</summary><p>اول پیش‌نیازها را نصب کنید. این دستور برای Arch، CachyOS و Manjaro است. برای Ubuntu، Debian، Fedora، Gentoo و بقیه از <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/INSTALL.md">راهنمای کامل Linux</a> استفاده کنید.</p><pre><code>sudo pacman -Syu --needed base-devel git rust gtk4 gtk4-layer-shell \
   desktop-file-utils xdg-utils imagemagick ffmpeg libreoffice-fresh \

@@ -171,14 +171,14 @@ winget install -e --id QPDF.QPDF</code></pre>
                 <pre><code>flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 flatpak install --user flathub org.gnome.Platform//51</code></pre></li>
               <li value="2"><h4>Descarga FileWheel</h4><p>El archivo ocupa 189 MB porque ya incluye los conversores. Guárdalo en tu carpeta Descargas.</p>
-                <a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-1/FileWheel-full-test-x86_64.flatpak" class="btn btn-primary btn-file" translate="no">FileWheel-full-test-x86_64.flatpak</a></li>
+                <a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-2/FileWheel-full-test-x86_64.flatpak" class="btn btn-primary btn-file" translate="no">FileWheel-full-test-x86_64.flatpak</a></li>
               <li value="3"><h4>Instala el archivo</h4>
                 <pre><code>flatpak install --user ~/Downloads/FileWheel-full-test-x86_64.flatpak</code></pre></li>
               <li value="4"><h4>Abre FileWheel</h4><p>Ábrelo desde el menú de aplicaciones o ejecuta:</p>
                 <pre><code>flatpak run --user --branch=full-test io.github.danny19862025.FileWheel</code></pre></li>
             </ol>
             <div class="faq">
-              <details><summary>Comprobar antes la descarga</summary><p>Guarda también el <a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-1/FileWheel-full-test-x86_64.flatpak.sha256">archivo de comprobación</a> en Descargas. Debe decir <code>OK</code>:</p><pre><code>cd ~/Downloads
+              <details><summary>Comprobar antes la descarga</summary><p>Guarda también el <a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-2/FileWheel-full-test-x86_64.flatpak.sha256">archivo de comprobación</a> en Descargas. Debe decir <code>OK</code>:</p><pre><code>cd ~/Downloads
 sha256sum -c FileWheel-full-test-x86_64.flatpak.sha256</code></pre></details>
               <details><summary>Compilarlo desde el código</summary><p>Primero instala lo necesario. Esto es para Arch, CachyOS y Manjaro. Para Ubuntu, Debian, Fedora, Gentoo y otras, usa la <a href="https://github.com/danny19862025/FileWheel/blob/main/docs/INSTALL.md">guía completa de Linux</a>.</p><pre><code>sudo pacman -Syu --needed base-devel git rust gtk4 gtk4-layer-shell \
   desktop-file-utils xdg-utils imagemagick ffmpeg libreoffice-fresh \

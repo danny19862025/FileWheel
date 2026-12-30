@@ -168,14 +168,14 @@ winget install -e --id QPDF.QPDF</code></pre>
                 <pre><code>flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 flatpak install --user flathub org.gnome.Platform//51</code></pre></li>
               <li value="2"><h4>下载 FileWheel</h4><p>文件大小为 189 MB，因为已内置转换工具。请保存到“下载”文件夹（Downloads）。</p>
-                <a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-1/FileWheel-full-test-x86_64.flatpak" class="btn btn-primary btn-file" translate="no">FileWheel-full-test-x86_64.flatpak</a></li>
+                <a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-2/FileWheel-full-test-x86_64.flatpak" class="btn btn-primary btn-file" translate="no">FileWheel-full-test-x86_64.flatpak</a></li>
               <li value="3"><h4>安装文件</h4>
                 <pre><code>flatpak install --user ~/Downloads/FileWheel-full-test-x86_64.flatpak</code></pre></li>
               <li value="4"><h4>打开 FileWheel</h4><p>从应用菜单启动，或运行：</p>
                 <pre><code>flatpak run --user --branch=full-test io.github.danny19862025.FileWheel</code></pre></li>
             </ol>
             <div class="faq">
-              <details><summary>先校验下载的文件</summary><p>把<a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-1/FileWheel-full-test-x86_64.flatpak.sha256">校验文件</a>也保存到 Downloads。结果必须显示 <code>OK</code>：</p><pre><code>cd ~/Downloads
+              <details><summary>先校验下载的文件</summary><p>把<a href="https://github.com/danny19862025/FileWheel/releases/download/flatpak-full-test-2/FileWheel-full-test-x86_64.flatpak.sha256">校验文件</a>也保存到 Downloads。结果必须显示 <code>OK</code>：</p><pre><code>cd ~/Downloads
 sha256sum -c FileWheel-full-test-x86_64.flatpak.sha256</code></pre></details>
               <details><summary>从源代码构建</summary><p>先安装依赖。以下命令适用于 Arch、CachyOS 和 Manjaro。Ubuntu、Debian、Fedora、Gentoo 等请参阅<a href="https://github.com/danny19862025/FileWheel/blob/main/docs/INSTALL.md">完整的 Linux 指南</a>。</p><pre><code>sudo pacman -Syu --needed base-devel git rust gtk4 gtk4-layer-shell \
   desktop-file-utils xdg-utils imagemagick ffmpeg libreoffice-fresh \
