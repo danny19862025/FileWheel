@@ -1,6 +1,6 @@
 ; Inno Setup script for the FileWheel Windows installer.
 ; Build the portable folder first (packaging/windows/package.sh), then:
-;   iscc /DAppVersion=0.1.0 packaging\windows\FileWheel.iss
+;   iscc /DAppVersion=0.1.1 packaging\windows\FileWheel.iss
 ; Produces dist\FileWheel-Setup-x86_64.exe.
 ;
 ; The installer is per-user (no administrator prompt) and installs into

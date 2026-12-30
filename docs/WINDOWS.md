@@ -93,7 +93,7 @@ bash packaging/windows/package.sh
 The portable folder is `dist/FileWheel`, and the ZIP is
 `dist/FileWheel-windows-x86_64.zip`. To build the installer as well, install
 [Inno Setup 6](https://jrsoftware.org/isdl.php) and run
-`ISCC.exe /DAppVersion=0.1.0 packaging\windows\FileWheel.iss`, which writes
+`ISCC.exe /DAppVersion=0.1.1 packaging\windows\FileWheel.iss`, which writes
 `dist\FileWheel-Setup-x86_64.exe`. `cargo test --locked` runs the test
 suite; tests that need ImageMagick or FFmpeg are skipped when those are
 missing.

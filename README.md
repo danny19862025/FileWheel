@@ -160,7 +160,7 @@ This produces the portable folder `dist/FileWheel` and
 repository folder:
 
 ```powershell
-& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DAppVersion=0.1.0 packaging\windows\FileWheel.iss
+& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DAppVersion=0.1.1 packaging\windows\FileWheel.iss
 ```
 
 The installer is written to `dist\FileWheel-Setup-x86_64.exe`.

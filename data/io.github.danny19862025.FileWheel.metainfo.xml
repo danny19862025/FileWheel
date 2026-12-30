@@ -44,6 +44,11 @@
     <color type="primary" scheme_preference="dark">#fc9259</color>
   </branding>
   <releases>
+    <release version="0.1.1" date="2026-12-30">
+      <description>
+        <p>Adds Website and Star on GitHub links to the About window.</p>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-10-25">
       <description>
         <p>Initial release of FileWheel for Linux.</p>
