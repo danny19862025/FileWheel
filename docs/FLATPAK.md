@@ -4,6 +4,31 @@ FileWheel is **not published on Flathub**, and this repository does not yet
 contain a buildable Flatpak manifest. These files prepare upstream integration
 for a human-maintained package.
 
+## Rebuild the test package
+
+`packaging/flatpak/build.sh` makes the test package that is attached to the GitHub
+releases. It compiles FileWheel in the GNOME SDK and reuses the conversion engines
+from the FileWheel Flatpak that is already installed. It is not a Flathub manifest.
+
+One-time setup (about 1.5 GB to download), plus Cargo and the latest FileWheel
+Flatpak from the [releases page](https://github.com/danny19862025/FileWheel/releases):
+
+```sh
+flatpak install --user flathub org.gnome.Sdk//51 org.freedesktop.Sdk.Extension.rust-stable//26.08
+```
+
+For each new version, add its `<release>` entry to the metainfo file in `data/`,
+commit, then run:
+
+```sh
+packaging/flatpak/build.sh
+```
+
+The package and its checksum are written to `dist/`. The script runs the format
+tests and tries every bundled engine first, and stops if anything fails. Engine
+updates still need a full build; the original recipe is stored in the package as
+`/app/libexec/filewheel/engines-manifest.json`.
+
 ## App identity and metadata
 
 The proposed Flatpak ID is `io.github.danny19862025.FileWheel`, matching the
